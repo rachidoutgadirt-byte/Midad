@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مداد · منصة المرافقة الكتابية الذكية</title>
+<meta name="description" content="منصة ذكية لمرافقة المتعلمين في الكتابة عبر ست مراحل، بمرافقة الأستاذ والمفتش وتتبع النمو الكتابي.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16233f">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مداد">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233f; --ink-2:#223559; --ink-deep:#0e1830;
+  --paper:#f2ede1; --surface:#ffffff; --surface-2:#faf6ec;
+  --nib:#b26a1a; --nib-soft:#e8c88a; --nib-wash:#f6e9d2;
+  --growth:#12795e; --growth-soft:#d3eae3;
+  --line:#e2d9c7; --line-2:#efe8d8;
+  --text:#1d2436; --muted:#6f6a58; --muted-2:#938c78;
+  --danger:#b23a48; --warn:#c07a12;
+  --p1:#2f8f5b; --p2:#e0721a; --p3:#2563b0; --p4:#c0396b; --p5:#6d4aa0; --p6:#0f8a86;
+  --shadow:0 1px 2px rgba(20,25,40,.06),0 8px 24px -12px rgba(20,25,40,.18);
+  --shadow-lg:0 2px 4px rgba(20,25,40,.06),0 24px 60px -24px rgba(20,25,40,.28);
+  --r:14px; --r-sm:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;
+  background:var(--paper); color:var(--text);
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+  background-image:radial-gradient(circle at 12% 8%,#f7f2e6 0,transparent 40%),radial-gradient(circle at 90% 4%,#f0ebe0 0,transparent 35%);
+}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:700}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:1rem}
+a{color:inherit}
+.serif{font-family:'Amiri',serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+
+/* ===== Top bar ===== */
+header.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(242,237,225,.85);
+  backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand .drop{
+  width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(45deg);
+  background:linear-gradient(150deg,var(--ink-2),var(--ink-deep));
+  box-shadow:inset -3px -3px 6px rgba(255,255,255,.12),0 4px 10px -3px rgba(14,24,48,.5);
+  position:relative;flex:none;
+}
+.brand .drop::after{content:"";position:absolute;inset:8px 8px auto auto;width:8px;height:8px;border-radius:50%;background:rgba(232,200,138,.85)}
+.brand .name{font-family:'Amiri',serif;font-size:1.7rem;font-weight:700;color:var(--ink);letter-spacing:.5px}
+.brand .tag{font-size:.72rem;color:var(--muted);margin-top:-4px}
+.topnav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.topnav button{
+  padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);
+  transition:.15s;
+}
+.topnav button:hover{color:var(--ink);background:var(--surface-2)}
+.topnav button.active{background:var(--ink);color:#fff}
+.role-chip{
+  display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);font-size:.85rem;font-weight:600;
+}
+.role-chip .av{width:26px;height:26px;border-radius:50%;background:var(--nib);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.role-chip button{color:var(--muted);font-size:.8rem;padding:2px 6px;border-radius:6px}
+.role-chip button:hover{color:var(--danger);background:var(--nib-wash)}
+
+/* ===== Landing ===== */
+.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+.hero .kicker{color:var(--nib);font-weight:700;letter-spacing:2px;font-size:.8rem;text-transform:uppercase}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(2.6rem,6vw,4.6rem);color:var(--ink);margin:6px 0 0}
+.hero .lead{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--ink-2);max-width:620px;margin-top:14px;font-weight:500}
+.hero .sub{color:var(--muted);max-width:560px;margin-top:10px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+
+/* engine visual */
+.engine-viz{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto;width:100%}
+.engine-core{
+  position:absolute;inset:32%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--ink-2),var(--ink-deep));
+  display:grid;place-items:center;color:#fff;text-align:center;
+  box-shadow:0 24px 60px -20px rgba(14,24,48,.7),inset 0 0 40px rgba(0,0,0,.35);
+  z-index:3;
+}
+.engine-core .robot{font-size:2.2rem}
+.engine-core small{display:block;font-size:.62rem;opacity:.8;font-weight:500;margin-top:2px}
+.orbit{position:absolute;inset:0;border-radius:50%;border:1.5px dashed var(--line);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node{
+  position:absolute;top:50%;right:50%;width:0;height:0;
+}
+.node .b{
+  position:absolute;transform:translate(50%,-50%);
+  min-width:96px;padding:8px 10px;border-radius:12px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);text-align:center;
+  font-size:.78rem;font-weight:700;color:var(--ink);
+}
+.node .b .n{display:block;font-size:.62rem;color:var(--muted);font-weight:600}
+.node .b i{display:block;width:100%;height:3px;border-radius:2px;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.orbit{animation:none}}
+
+.role-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:44px}
+.role-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  box-shadow:var(--shadow);cursor:pointer;transition:.18s;position:relative;overflow:hidden;text-align:right;
+}
+.role-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--nib-soft)}
+.role-card .ic{font-size:1.6rem;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.role-card h3{font-size:1.15rem;color:var(--ink)}
+.role-card p{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.role-card .go{margin-top:14px;color:var(--nib);font-weight:700;font-size:.85rem}
+
+.feature-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:34px 0}
+.feature{background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r);padding:18px}
+.feature h4{color:var(--ink);font-size:1rem;margin-bottom:6px}
+.feature p{color:var(--muted);font-size:.86rem;margin:0}
+
+/* ===== App shell ===== */
+.app-shell{display:grid;grid-template-columns:230px 1fr;gap:0;min-height:calc(100vh - 64px)}
+@media(max-width:820px){.app-shell{grid-template-columns:1fr}}
+.side{
+  background:var(--ink);color:#cfd6e6;padding:20px 14px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;
+}
+@media(max-width:820px){.side{position:static;height:auto;display:flex;gap:6px;overflow-x:auto}}
+.side .sect-title{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:#7d8ab0;padding:0 10px;margin:14px 0 6px}
+@media(max-width:820px){.side .sect-title{display:none}}
+.side button{
+  display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;
+  color:#cfd6e6;font-size:.9rem;font-weight:600;text-align:right;white-space:nowrap;transition:.15s;
+}
+.side button:hover{background:rgba(255,255,255,.07);color:#fff}
+.side button.active{background:var(--nib);color:#fff}
+.side button .em{font-size:1.05rem;width:20px;text-align:center}
+.main{padding:28px 30px 60px;overflow:auto}
+@media(max-width:560px){.main{padding:20px 16px 50px}}
+
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.page-head h2{font-size:1.7rem;color:var(--ink);font-family:'Amiri',serif}
+.page-head p{color:var(--muted);margin:2px 0 0;font-size:.92rem}
+
+/* cards & ui */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card.pad{padding:20px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.stat .lbl{font-size:.82rem;color:var(--muted);font-weight:600}
+.stat .val{font-size:2rem;font-weight:800;color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.1;margin-top:4px}
+.stat .val small{font-size:.95rem;color:var(--muted);font-weight:600}
+.stat .trend{font-size:.78rem;font-weight:700;margin-top:4px}
+.trend.up{color:var(--growth)} .trend.down{color:var(--danger)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.92rem;transition:.15s}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--ink-2)}
+.btn-nib{background:var(--nib);color:#fff}
+.btn-nib:hover{filter:brightness(1.07)}
+.btn-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--nib-soft)}
+.btn-sm{padding:6px 12px;font-size:.82rem;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+label.field{display:block;margin-bottom:14px}
+label.field span{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:5px}
+input.inp,select.inp,textarea.inp{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);transition:.15s;
+}
+input.inp:focus,select.inp:focus,textarea.inp:focus{outline:none;border-color:var(--nib);background:#fff;box-shadow:0 0 0 3px var(--nib-wash)}
+textarea.inp{min-height:120px;resize:vertical;line-height:1.9}
+
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+.pill-green{background:#e3f2e9;color:var(--growth)}
+.pill-amber{background:#fbedd3;color:var(--warn)}
+.pill-red{background:#f7e0e3;color:var(--danger)}
+.pill-ink{background:#e6ebf5;color:var(--ink-2)}
+.pill-nib{background:var(--nib-wash);color:var(--nib)}
+
+.table{width:100%;border-collapse:collapse;font-size:.9rem}
+.table th,.table td{text-align:right;padding:11px 12px;border-bottom:1px solid var(--line-2)}
+.table th{font-size:.78rem;color:var(--muted);font-weight:700;background:var(--surface-2)}
+.table tr:hover td{background:var(--surface-2)}
+
+.progress{height:8px;border-radius:999px;background:var(--line-2);overflow:hidden}
+.progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--nib),var(--nib-soft));transition:width .6s}
+
+/* stepper (learner) */
+.stepper{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.step-dot{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s}
+.step-dot .num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;color:#fff;background:var(--muted-2)}
+.step-dot.active{border-color:var(--ink);color:var(--ink);background:#fff;box-shadow:var(--shadow)}
+.step-dot.done{color:var(--growth)} .step-dot.done .num{background:var(--growth)}
+.step-dot.active .num{background:var(--ink)}
+
+.phase-shell{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+@media(max-width:960px){.phase-shell{grid-template-columns:1fr}}
+.phase-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.phase-badge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;flex:none}
+.guide-q{background:var(--surface-2);border-inline-start:3px solid var(--nib);border-radius:0 8px 8px 0;padding:8px 12px;margin:6px 0;font-size:.9rem;color:var(--ink-2)}
+
+/* AI panel */
+.ai-panel{position:sticky;top:80px}
+.ai-panel .card{overflow:hidden}
+.ai-hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--ink-2),var(--ink-deep));color:#fff}
+.ai-hd .rb{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:1.1rem}
+.ai-hd small{opacity:.75;font-size:.7rem;display:block}
+.ai-body{padding:14px 16px;max-height:60vh;overflow:auto}
+.fb{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.86rem;background:var(--surface-2)}
+.fb .k{font-weight:700;font-size:.78rem;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.fb.q .k{color:var(--p3)} .fb.tip .k{color:var(--growth)} .fb.warn .k{color:var(--warn)} .fb.err .k{color:var(--danger)}
+.hitl-note{font-size:.72rem;color:var(--muted);background:var(--nib-wash);border-radius:8px;padding:7px 10px;margin-top:8px;display:flex;gap:6px;align-items:flex-start}
+
+/* gauge */
+.gauge-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.gauge{position:relative;width:150px;height:88px;flex:none}
+.gauge svg{overflow:visible}
+.gauge .g-val{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:1.6rem;font-weight:800;color:var(--ink);font-family:'Tajawal'}
+.gauge .g-val small{font-size:.7rem;color:var(--muted);display:block;font-weight:600}
+
+.dim-row{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.dim-row .dl{width:120px;font-size:.82rem;font-weight:600;color:var(--ink)}
+.dim-row .dw{font-size:.72rem;color:var(--muted);width:40px}
+.dim-row .db{flex:1;height:9px;border-radius:999px;background:var(--line-2);overflow:hidden}
+.dim-row .db i{display:block;height:100%;border-radius:999px}
+.dim-row .dv{width:34px;text-align:left;font-weight:700;font-size:.82rem;color:var(--ink)}
+
+.bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px}
+.bars .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .bar .b{width:100%;max-width:46px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--nib-soft),var(--nib));transition:height .6s;position:relative}
+.bars .bar .b span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.78rem;font-weight:700;color:var(--ink)}
+.bars .bar small{font-size:.72rem;color:var(--muted);text-align:center}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;box-shadow:var(--shadow-lg);font-weight:600;font-size:.9rem;opacity:0;transition:.3s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.empty{text-align:center;color:var(--muted);padding:40px 20px}
+.empty .em{font-size:2.4rem;opacity:.5}
+.divider{height:1px;background:var(--line-2);margin:18px 0}
+.mini-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.chip-list{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:.78rem;font-weight:600;color:var(--ink-2)}
+
+.footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--muted);font-size:.84rem;text-align:center}
+
+/* ===== زر التثبيت ===== */
+.btn-install{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--nib);color:#fff;font-weight:700;font-size:.85rem;transition:.15s;white-space:nowrap}
+.btn-install:hover{filter:brightness(1.07)}
+.btn-install .em{font-size:1rem}
+
+/* ===== تذييل التطبيق / الحقوق ===== */
+.appfoot{border-top:1px solid var(--line);background:var(--surface-2);padding:20px 16px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.9}
+.appfoot .cr{color:var(--ink);font-weight:600}
+.appfoot .by{margin-top:2px}
+.appfoot .by b{color:var(--nib)}
+
+/* ===== نافذة تعليمات التثبيت ===== */
+.modal-bg{position:fixed;inset:0;background:rgba(14,24,48,.55);backdrop-filter:blur(3px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:var(--surface);border-radius:16px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);overflow:hidden}
+.modal .mh{background:linear-gradient(135deg,var(--ink-2),var(--ink-deep));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:12px}
+.modal .mh .em{font-size:1.6rem}
+.modal .mb{padding:20px}
+.modal .mb ol{margin:0;padding-inline-start:20px}
+.modal .mb li{margin-bottom:10px;font-size:.92rem}
+.modal .mb .tabs{display:flex;gap:6px;margin-bottom:14px}
+.modal .mb .tabs button{flex:1;padding:8px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);font-weight:700;font-size:.85rem;color:var(--muted)}
+.modal .mb .tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.modal .mf{padding:0 20px 18px;text-align:left}
+
+/* ===== التجاوب مع الشاشات الصغيرة ===== */
+@media(max-width:820px){
+  .ai-panel{position:static}
+}
+@media(max-width:768px){
+  .topbar .wrap{height:auto;min-height:58px;flex-wrap:wrap;padding:9px 16px;gap:10px 12px}
+  .brand .name{font-size:1.45rem}
+  .brand .tag{display:none}
+  #roleChip{margin-inline-start:auto;order:2}
+  #installBtnWrap{order:2}
+  .topnav{order:4;width:100%;margin-inline-start:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav button{flex:none}
+  .app-shell{min-height:0}
+  .side{position:static;height:auto;flex-wrap:nowrap;padding:12px 12px;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side .divider{display:none}
+  .side select.inp{min-width:190px}
+  .side button{flex:none}
+  .main{padding:20px 16px 40px}
+  .page-head h2{font-size:1.4rem}
+}
+@media(max-width:480px){
+  .brand .name{font-size:1.3rem}
+  .page-head{gap:10px}
+  .stat .val{font-size:1.7rem}
+  .phase-shell{gap:14px}
+  .modal{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand" onclick="goLanding()">
+      <div class="drop"></div>
+      <div>
+        <div class="name">مداد</div>
+        <div class="tag">المرافقة الكتابية الذكية</div>
+      </div>
+    </div>
+    <nav class="topnav" id="topnav"></nav>
+    <div id="installBtnWrap"></div>
+    <div id="roleChip"></div>
+  </div>
+</header>
+
+<!-- نافذة تعليمات التثبيت (لأنظمة لا تدعم التثبيت التلقائي مثل iOS) -->
+<div class="modal-bg" id="installModal" onclick="if(event.target===this)closeInstall()">
+  <div class="modal">
+    <div class="mh"><span class="em">📲</span><div><strong>تثبيت «مداد» على هاتفك</strong><small style="opacity:.8;display:block;font-size:.72rem">أضِفه إلى الشاشة الرئيسية ليعمل كتطبيق</small></div></div>
+    <div class="mb">
+      <div class="tabs"><button id="tab-ios" class="active" onclick="insTab('ios')">آيفون (Safari)</button><button id="tab-and" onclick="insTab('and')">أندرويد (Chrome)</button></div>
+      <div id="ins-ios">
+        <ol>
+          <li>افتح الصفحة في متصفّح <b>Safari</b>.</li>
+          <li>اضغط زرّ <b>المشاركة</b> ⬆️ في الأسفل.</li>
+          <li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+          <li>اضغط <b>«إضافة»</b> — سيظهر «مداد» كتطبيق. 🎉</li>
+        </ol>
+      </div>
+      <div id="ins-and" class="hidden">
+        <ol>
+          <li>افتح الصفحة في متصفّح <b>Chrome</b>.</li>
+          <li>اضغط زرّ القائمة <b>⋮</b> أعلى اليمين.</li>
+          <li>اختر <b>«تثبيت التطبيق»</b> أو «إضافة إلى الشاشة الرئيسية».</li>
+          <li>أكّد التثبيت — سيظهر «مداد» كتطبيق. 🎉</li>
+        </ol>
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-ghost btn-sm" onclick="closeInstall()">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- ================= LANDING ================= -->
+<main id="view-landing">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">نموذج ديداكتيكي · ذكاء اصطناعي · مرافقة تربوية</div>
+        <h1>الكتابة رِحلة،<br>و«مداد» يرافقك فيها</h1>
+        <p class="lead">منصة ذكية تُرافق المتعلم عبر ست مراحل كتابية — من فهم المهمة إلى التجويد — دون أن تكتب مكانه، وتضع بين يدي الأستاذ والمفتش لوحات قيادة مبنية على البيانات.</p>
+        <p class="sub">محرك ذكاء اصطناعي بحلقة مصادقة الأستاذ (Human-in-the-loop): لا تصل أيّ تغذية راجعة إلى المتعلم قبل أن يقرّها المدرّس.</p>
+      </div>
+      <div class="engine-viz" id="engineViz"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <h2 style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--ink);margin-bottom:4px">اختر فضاءك للدخول</h2>
+    <p style="color:var(--muted);margin:0 0 4px">لكل دور فضاؤه وأدواته. هذه نسخة تجريبية مأهولة ببيانات مؤسسة نموذجية.</p>
+    <div class="role-cards" id="roleCards"></div>
+
+    <div class="feature-row" id="featureRow"></div>
+  </div>
+
+  <div class="footer wrap">
+    منصة «مداد» — نموذج أوّلي تعليمي في ديداكتيك اللغة العربية · المرافقة والتقويم وتتبع النمو الكتابي على مستوى المتعلم والمدرّس والمؤسسة.
+    <div style="margin-top:14px" class="appfoot" >
+      <div class="cr">© Copyright <span class="js-year">2026</span> Riyapp - All rights reserved.</div>
+      <div class="by">Designed with <span style="color:#e0396b">❤</span> by <b>Rachid Outgadirt</b></div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= APP ================= -->
+<main id="view-app" class="hidden">
+  <div class="app-shell">
+    <aside class="side" id="sidebar"></aside>
+    <div class="main" id="pageArea"></div>
+  </div>
+  <footer class="appfoot">
+    <div class="cr">© Copyright <span class="js-year">2026</span> Riyapp - All rights reserved.</div>
+    <div class="by">Designed with <span style="color:#e0396b">❤</span> by <b>Rachid Outgadirt</b></div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   منصة مداد — منطق التطبيق (نسخة أولية قائمة بذاتها)
+   ============================================================ */
+
+/* ---------- تخزين مع تراجع آمن (يعمل داخل المعاينة وبعد التنزيل) ---------- */
+const Store=(()=>{
+  let mem={};
+  const ok=(()=>{try{const k="__midad_t";localStorage.setItem(k,"1");localStorage.removeItem(k);return true}catch(e){return false}})();
+  return{
+    get(k,d){try{if(ok){const v=localStorage.getItem(k);return v?JSON.parse(v):d}}catch(e){}return (k in mem)?mem[k]:d},
+    set(k,v){try{if(ok){localStorage.setItem(k,JSON.stringify(v));return}}catch(e){}mem[k]=v}
+  };
+})();
+
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const $=(s,r=document)=>r.querySelector(s);
+
+/* ---------- الحالة ---------- */
+const STATE_VERSION=2;
+let state=Store.get("midad_state",null);
+if(!state || state.__v!==STATE_VERSION){ state=seed(); state.__v=STATE_VERSION; Store.set("midad_state",state); }
+function save(){ state.__v=STATE_VERSION; Store.set("midad_state",state); }
+function resetAll(){ if(confirm("سيتم مسح كل البيانات وإعادة تعبئة المؤسسة النموذجية. متابعة؟")){ state=seed(); save(); location.reload(); } }
+
+let current={role:null,userId:null,view:null,learnerId:null,phase:0};
+
+/* ============================================================
+   بيانات المؤسسة النموذجية
+   ============================================================ */
+const LEVELS=["الأولى إعدادي","الثانية إعدادي","الثالثة إعدادي"];
+function seed(){
+  const inst={id:uid(),name:"الثانوية الإعدادية عبد العالي بنشقرون",city:"الدار البيضاء",year:"2025 / 2026"};
+  const institutions=[
+    inst,
+    {id:uid(),name:"الثانوية الإعدادية الإنبعاث",city:"الدار البيضاء",year:"2025 / 2026"},
+    {id:uid(),name:"الثانوية الإعدادية الهدى",city:"الدار البيضاء",year:"2025 / 2026"},
+  ];
+  const cls={id:uid(),name:"الأولى إعدادي",level:"الأولى إعدادي",instId:inst.id};
+  const classes=[cls];
+  const names=["أمينة الفاسي","يوسف بنعلي","سلمى الإدريسي","كريم العلوي","نور الهدى بلقاسم","رضا المرابط","هند الصقلي","أنس بوزيان"];
+  const learners=names.map((n,i)=>({id:uid(),name:n,classId:cls.id,level:cls.level,
+    growth:[42,55,63,38,71,48,60,52][i], streak:[3,5,2,1,7,2,4,3][i]}));
+  const teacher={id:uid(),name:"ذ. رشيد أوتكاديرت",role:"teacher",classId:cls.id};
+  const inspector={id:uid(),name:"ذة. لطيفة أثر رحمة الله",role:"inspector",instId:inst.id};
+  const admin={id:uid(),name:"مدير المنصة",role:"admin"};
+  const accounts=[
+    {id:teacher.id,name:teacher.name,role:"teacher",instId:inst.id},
+    {id:inspector.id,name:inspector.name,role:"inspector",instId:inst.id},
+    {id:admin.id,name:admin.name,role:"admin",instId:inst.id},
+  ];
+  const settings={hitl:true,showGrowth:true,autoRec:true,allowExport:true};
+  const apiKeys=[]; // مفاتيح مزوّدي الذكاء الاصطناعي (تُضبط من إدارة المنصة)
+
+  const prompts=[
+    {id:uid(),cat:"التخطيط",text:"ما الفكرة الرئيسة التي تريد الدفاع عنها؟ رتّب حججك من الأقوى إلى الأضعف."},
+    {id:uid(),cat:"التخطيط",text:"اقترح مخطّطاً من ثلاث فقرات: مقدمة تُمهّد، عرض يُحاجج، خاتمة تُركّب."},
+    {id:uid(),cat:"توليد الأفكار",text:"ما موقفك من القضية؟ ولماذا؟ استحضر مثالاً من محيطك يدعم رأيك."},
+    {id:uid(),cat:"توليد الأفكار",text:"هل توجد آراء مخالفة لرأيك؟ كيف تردّ عليها باحترام؟"},
+    {id:uid(),cat:"الصياغة",text:"اختر رابطاً مناسباً بين حجتك الأولى والثانية (مثل: علاوة على ذلك، في المقابل...)."},
+    {id:uid(),cat:"المراجعة",text:"هل أجبت فعلاً عن المطلوب؟ اقرأ نصك وضع علامة عند كل فكرة ناقصة."},
+    {id:uid(),cat:"التقويم الذاتي",text:"قوّم نصّك: هل الأفكار مترابطة؟ هل اللغة سليمة؟ ما الذي ستحسّنه في المسوّدة القادمة؟"},
+    {id:uid(),cat:"الوصف",text:"صف المشهد باستعمال حاستين على الأقل، وتجنّب الكلمات العامة كـ«جميل» و«رائع»."},
+  ];
+
+  const tasks=[
+    {id:uid(),title:"نص سردي: يوم لا يُنسى من حياتي",type:"نص سردي",level:"الأولى إعدادي",
+     comp:["السرد","تنظيم الأفكار","سلامة اللغة"],duration:"أسبوع",prompt:"اكتب نصاً سردياً تحكي فيه يوماً لا يُنسى من حياتك، مراعياً ترتيب الأحداث.",active:true},
+    {id:uid(),title:"نص وصفي: مدينتي عند الغروب",type:"نص وصفي",level:"الأولى إعدادي",
+     comp:["الوصف","المعجم","الانسجام"],duration:"3 أيام",prompt:"صف مدينتك لحظة الغروب، مبرزاً الأجواء والأصوات والألوان.",active:false},
+  ];
+
+  // أعمال نموذجية (لملء اللوحات)
+  const works=learners.map((l,i)=>({
+    id:uid(),learnerId:l.id,taskId:tasks[0].id,status:i<5?"submitted":"in_progress",
+    phases:{understand:"",ideas:"",plan:"",draft:"",review:"",improve:""},
+    done:[true,true,i<6,i<4,i<3,i<2].map(x=>x),
+    growth:l.growth,updated:Date.now()-i*86400000
+  }));
+
+  return{inst,institutions,cls,classes,learners,teacher,inspector,admin,accounts,settings,apiKeys,prompts,tasks,works};
+}
+
+/* ============================================================
+   محرك «الذكاء الاصطناعي» — تحليل نصّي عربي (heuristics)
+   ============================================================ */
+const CONNECTORS=["ثم","لكن","غير أن","لأن","بما أن","بالتالي","إذن","كذلك","أيضا","أيضاً","من جهة","من ناحية","علاوة على","إضافة إلى","بالإضافة","في المقابل","بينما","حيث","لكي","إذ","فضلا","نتيجة","وعليه","من ثم","إلا أن","رغم","بالرغم","حتى","لذلك"];
+const OPENERS=["يرى البعض","لا شك","مما لا شك","في الحقيقة","من المعلوم","تُعدّ","يعتبر","إنّ"];
+const CLOSERS=["وخلاصة","في الختام","وفي النهاية","نستنتج","نخلص","وعليه يمكن القول","ومجمل القول"];
+
+function analyze(text){
+  const t=(text||"").trim();
+  const words=t?t.split(/\s+/).filter(Boolean):[];
+  const wc=words.length;
+  const sentences=t?t.split(/[.؟!\n]+/).map(s=>s.trim()).filter(s=>s.length>1):[];
+  const sc=sentences.length;
+  const paras=t?t.split(/\n\s*\n/).filter(p=>p.trim().length>0):[];
+  const connectorsUsed=[...new Set(CONNECTORS.filter(c=>t.includes(c)))];
+  // تكرار الكلمات (>3 أحرف)
+  const freq={};
+  words.forEach(w=>{const k=w.replace(/[^\u0600-\u06FF]/g,"");if(k.length>3)freq[k]=(freq[k]||0)+1});
+  const repeated=Object.entries(freq).filter(([w,n])=>n>=4).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  // جمل طويلة
+  const longS=sentences.filter(s=>s.split(/\s+/).length>32).length;
+  const punct=(t.match(/[.،؟!:]/g)||[]).length;
+  const hasOpener=OPENERS.some(o=>t.includes(o));
+  const hasCloser=CLOSERS.some(o=>t.includes(o));
+  return{wc,sc,paras:paras.length,connectorsUsed,repeated,longS,punct,hasOpener,hasCloser,avgLen:sc?Math.round(wc/sc):0};
+}
+
+// توليد تغذية راجعة حسب المرحلة
+function aiFeedback(phase,text){
+  const a=analyze(text);
+  const fb=[];
+  const empty=a.wc<3;
+  const q=(k,v)=>fb.push({type:"q",k,v});
+  const tip=(k,v)=>fb.push({type:"tip",k,v});
+  const warn=(k,v)=>fb.push({type:"warn",k,v});
+  const err=(k,v)=>fb.push({type:"err",k,v});
+
+  if(empty){ q("سؤال محفّز","اكتب بعض الأفكار أولاً، وسأرافقك خطوة بخطوة. لا تقلق من الأخطاء الآن."); return {fb,a}; }
+
+  switch(phase){
+    case 0: // الفهم والتشخيص
+      q("سؤال محفّز","ما نوع النص المطلوب؟ ومن هو المُخاطَب؟ وما الهدف من الكتابة؟");
+      if(a.wc<12) tip("توسيع","أعد صياغة المطلوب بأسلوبك، وحدّد الكفاية المستهدفة بوضوح.");
+      else tip("جيد","تشخيصك يتضمّن عناصر واضحة للمهمة. انتقل إلى توليد الأفكار.");
+      break;
+    case 1: // توليد الأفكار
+      q("سؤال محفّز","ما موقفك؟ ولماذا؟ هل لديك حجج وأمثلة؟ وهل توجد آراء مخالفة؟");
+      tip("عصف ذهني","عدد الأفكار التي أنتجتها ≈ "+Math.max(1,a.paras||Math.ceil(a.wc/18))+". حاول ألا تقلّ عن ثلاث أفكار داعمة.");
+      if(!/مثال|مثل|كما حدث|نلاحظ/.test(text)) tip("دعم","أضف مثالاً واقعياً واحداً على الأقل يقوّي فكرتك.");
+      break;
+    case 2: // التخطيط
+      q("سؤال محفّز","ما الفكرة الرئيسة؟ ما ترتيب الحجج؟ كيف ستمهّد وكيف ستختم؟");
+      if(a.paras<3) tip("هيكلة","خطّط لثلاث كتل على الأقل: مقدمة / عرض / خاتمة. اجعل كل فكرة في سطر.");
+      else tip("بنية","المخطّط يبدو مُهيكلاً في "+a.paras+" كتل. تأكّد من تسلسل الحجج منطقياً.");
+      break;
+    case 3: // الإنتاج / الصياغة
+      tip("إحصاء",`${a.wc} كلمة · ${a.sc} جملة · ${a.paras} فقرة · متوسط طول الجملة ${a.avgLen} كلمة.`);
+      if(a.connectorsUsed.length) tip("روابط استعملتها","«"+a.connectorsUsed.slice(0,6).join("، ")+"» — توظيف جيّد لأدوات الربط.");
+      else warn("روابط","لم ألحظ أدوات ربط واضحة. جرّب: علاوة على ذلك، في المقابل، بالتالي…");
+      if(a.longS) warn("جمل طويلة",a.longS+" جملة تتجاوز 32 كلمة. قسّمها لتزيد الوضوح.");
+      if(a.repeated.length) warn("تكرار","تكرّرت: "+a.repeated.map(r=>`«${r[0]}» (${r[1]})`).join("، ")+". نوّع معجمك.");
+      break;
+    case 4: // المراجعة الذاتية
+      q("قائمة تحقّق","هل أجبت عن المطلوب؟ هل الأفكار مترابطة؟ هل توجد فكرة ناقصة؟");
+      if(!a.hasOpener) tip("المقدمة","لم ألمس افتتاحية واضحة تُمهّد للموضوع.");
+      if(!a.hasCloser) tip("الخاتمة","أضِف خاتمة تُركّب ما سبق (في الختام، نخلص…).");
+      if(a.punct<a.sc) warn("الترقيم","بعض الجمل بلا علامات ترقيم كافية. راجِع الفواصل والنقط.");
+      break;
+    case 5: // التحسين والتجويد
+      tip("أسلوب","استبدل الكلمات العامة (شيء، جميل، كثير) بأخرى أدقّ وأقوى.");
+      if(a.repeated.length) err("خطأ متكرر","عالِج تكرار: "+a.repeated.map(r=>r[0]).join("، ")+".");
+      if(a.avgLen>26) warn("إيقاع","نوّع بين الجمل الطويلة والقصيرة لتحسين الإيقاع.");
+      tip("مقارنة","قارن هذه النسخة بمسوّدتك الأولى: أين تحسّنت؟");
+      break;
+  }
+  return {fb,a};
+}
+
+/* ============================================================
+   حساب مؤشر النمو الكتابي (Writing Growth Index)
+   ============================================================ */
+const DIMS=[
+  {key:"understand",name:"فهم المهمة",w:10,color:"var(--p1)"},
+  {key:"ideas",name:"توليد الأفكار",w:15,color:"var(--p2)"},
+  {key:"plan",name:"التخطيط",w:15,color:"var(--p3)"},
+  {key:"org",name:"التنظيم",w:15,color:"var(--p4)"},
+  {key:"cohesion",name:"الانسجام",w:15,color:"var(--p5)"},
+  {key:"lang",name:"سلامة اللغة",w:15,color:"var(--growth)"},
+  {key:"revise",name:"المراجعة والتحسين",w:15,color:"var(--nib)"},
+];
+function levelOf(score){
+  if(score<=40)return{t:"متعثّر",cls:"pill-red"};
+  if(score<=60)return{t:"في طور النمو",cls:"pill-amber"};
+  if(score<=80)return{t:"متمكّن",cls:"pill-ink"};
+  return{t:"متقدّم",cls:"pill-green"};
+}
+function computeGrowth(work){
+  const p=work.phases;
+  const A=analyze(p.draft||"");
+  const filled=(s)=>clamp((analyze(s).wc)/25,0,1);
+  const dims={
+    understand:Math.round(filled(p.understand)*100),
+    ideas:Math.round(clamp((analyze(p.ideas).paras||analyze(p.ideas).wc/18)/3,0,1)*100),
+    plan:Math.round(clamp(analyze(p.plan).paras/3,0,1)*100),
+    org:Math.round(clamp(A.paras/3,0,1)*100),
+    cohesion:Math.round(clamp(A.connectorsUsed.length/5,0,1)*100),
+    lang:Math.round(clamp(1-(A.repeated.length*0.15+A.longS*0.08),0,1)*100),
+    revise:Math.round(((filled(p.review)+filled(p.improve))/2)*100),
+  };
+  let total=0;DIMS.forEach(d=>total+=dims[d.key]*d.w/100);
+  return{dims,score:Math.round(total)};
+}
+
+/* ============================================================
+   الملاحة والتوجيه
+   ============================================================ */
+const NAV={
+  learner:[{v:"lHome",e:"🏠",t:"فضائي"},{v:"lWrite",e:"✍️",t:"رحلة الكتابة"},{v:"lPortfolio",e:"📁",t:"ملف إنجازي"}],
+  teacher:[{v:"tDash",e:"📊",t:"لوحة القيادة"},{v:"tLearners",e:"👥",t:"المتعلمون"},{v:"tHITL",e:"🛡️",t:"مصادقة التغذية"},{v:"tTasks",e:"📝",t:"الوضعيات الكتابية"},{v:"tPrompts",e:"💡",t:"بنك الموجّهات"},{v:"tReports",e:"📄",t:"التقارير"}],
+  inspector:[{v:"iDash",e:"🧭",t:"لوحة المؤطّر"},{v:"iInst",e:"🏫",t:"نتائج المؤسسات"},{v:"iDecision",e:"⚖️",t:"القرار التربوي"},{v:"iResources",e:"📚",t:"مكتبة الموارد"}],
+  admin:[{v:"aOverview",e:"⚙️",t:"إدارة المنصة"},{v:"aInstitutions",e:"🏫",t:"المؤسسات التعليمية"},{v:"aAccounts",e:"👤",t:"الحسابات"},{v:"aClasses",e:"🏛️",t:"الأقسام والمتعلمون"},{v:"aApiKeys",e:"🔑",t:"مفاتيح الذكاء الاصطناعي"},{v:"aYear",e:"📅",t:"السنة الدراسية"}]
+};
+const ROLE_LABEL={learner:"متعلم",teacher:"أستاذ",inspector:"مفتش/مؤطّر",admin:"مدير المنصة"};
+
+function enterRole(role){
+  current.role=role;
+  if(role==="learner"){current.learnerId=state.learners[0].id;current.view="lHome"}
+  else if(role==="teacher"){current.userId=state.teacher.id;current.view="tDash"}
+  else if(role==="inspector"){current.userId=state.inspector.id;current.view="iDash"}
+  else {current.userId=state.admin.id;current.view="aOverview"}
+  $("#view-landing").classList.add("hidden");
+  $("#view-app").classList.remove("hidden");
+  renderShell();
+  window.scrollTo(0,0);
+}
+function goLanding(){
+  current.role=null;
+  $("#view-app").classList.add("hidden");
+  $("#view-landing").classList.remove("hidden");
+  renderTopnav();renderRoleChip();
+  window.scrollTo(0,0);
+}
+function nav(v){current.view=v;renderShell();$("#pageArea").scrollTop=0}
+
+function renderShell(){
+  renderTopnav();renderRoleChip();
+  // sidebar
+  const items=NAV[current.role];
+  let extra="";
+  if(current.role==="learner"){
+    extra=`<div class="sect-title">اختيار المتعلم (تجريبي)</div>
+    <select class="inp" style="background:#26365b;color:#fff;border-color:#3a4d78" onchange="switchLearner(this.value)">
+    ${state.learners.map(l=>`<option value="${l.id}" ${l.id===current.learnerId?'selected':''}>${l.name}</option>`).join("")}
+    </select>`;
+  }
+  $("#sidebar").innerHTML=
+    `<div class="sect-title">فضاء ${ROLE_LABEL[current.role]}</div>`+
+    items.map(it=>`<button class="${current.view===it.v?'active':''}" onclick="nav('${it.v}')"><span class="em">${it.e}</span>${it.t}</button>`).join("")+
+    (extra?`<div class="divider" style="background:#2c3d63"></div>`+extra:"")+
+    `<div class="divider" style="background:#2c3d63"></div>
+     <button onclick="resetAll()"><span class="em">♻️</span>إعادة ضبط البيانات</button>`;
+  renderPage();
+}
+function renderTopnav(){
+  const nv=$("#topnav");
+  if(!current.role){
+    nv.innerHTML=`<button onclick="scrollTo(0,document.querySelector('.role-cards').offsetTop-80)">الفضاءات</button>
+      <button onclick="scrollTo(0,document.querySelector('.feature-row').offsetTop-80)">المزايا</button>`;
+    return;
+  }
+  nv.innerHTML=Object.keys(NAV).map(r=>`<button class="${r===current.role?'active':''}" onclick="enterRole('${r}')">${ROLE_LABEL[r]}</button>`).join("");
+}
+function renderRoleChip(){
+  const c=$("#roleChip");
+  if(!current.role){c.innerHTML="";return;}
+  const nm=current.role==="learner"?state.learners.find(l=>l.id===current.learnerId).name
+    :current.role==="teacher"?state.teacher.name:current.role==="inspector"?state.inspector.name:state.admin.name;
+  c.innerHTML=`<div class="role-chip"><span class="av">${nm[0]}</span><span>${nm}</span><button onclick="goLanding()">خروج</button></div>`;
+}
+function switchLearner(id){current.learnerId=id;current.phase=0;renderShell()}
+
+/* ============================================================
+   عرض الصفحات
+   ============================================================ */
+function renderPage(){
+  const R={
+    lHome:learnerHome,lWrite:learnerWrite,lPortfolio:learnerPortfolio,
+    tDash:teacherDash,tLearners:teacherLearners,tHITL:teacherHITL,tTasks:teacherTasks,tPrompts:teacherPrompts,tReports:teacherReports,
+    iDash:inspectorDash,iInst:inspectorInst,iDecision:inspectorDecision,iResources:inspectorResources,
+    aOverview:adminOverview,aInstitutions:adminInstitutions,aAccounts:adminAccounts,aClasses:adminClasses,aApiKeys:adminApiKeys,aYear:adminYear
+  };
+  (R[current.view]||(()=>$("#pageArea").innerHTML=""))();
+}
+const head=(t,s)=>`<div class="page-head"><div><h2>${t}</h2><p>${s}</p></div><div id="headActions"></div></div>`;
+
+/* ---------------- فضاء المتعلم ---------------- */
+function myWork(){
+  const l=current.learnerId;
+  let w=state.works.find(x=>x.learnerId===l && x.taskId===state.tasks[0].id);
+  if(!w){w={id:uid(),learnerId:l,taskId:state.tasks[0].id,status:"in_progress",
+    phases:{understand:"",ideas:"",plan:"",draft:"",review:"",improve:""},done:[false,false,false,false,false,false],growth:0,updated:Date.now()};
+    state.works.push(w);save();}
+  return w;
+}
+function learnerHome(){
+  const l=state.learners.find(x=>x.id===current.learnerId);
+  const w=myWork();const g=computeGrowth(w);const lv=levelOf(g.score);
+  const doneCount=w.done.filter(Boolean).length;
+  $("#pageArea").innerHTML=head("مرحباً "+l.name.split(" ")[0]+" 👋","مسارك الكتابي اليوم، وأين وصلت في رحلتك.")+`
+   <div class="grid g4" style="margin-bottom:18px">
+     ${state.settings.showGrowth?`<div class="stat"><div class="lbl">مؤشر النمو الكتابي</div><div class="val">${g.score}<small>/100</small></div><div class="trend up">${lv.t}</div></div>`:''}
+     <div class="stat"><div class="lbl">المراحل المنجزة</div><div class="val">${doneCount}<small>/6</small></div></div>
+     <div class="stat"><div class="lbl">أيام المواظبة</div><div class="val">${l.streak}<small> أيام</small></div></div>
+     <div class="stat"><div class="lbl">الوضعية النشطة</div><div class="val" style="font-size:1rem;font-weight:700;font-family:inherit">${state.tasks[0].type}</div></div>
+   </div>
+   <div class="grid g2">
+     <div class="card pad">
+       <div class="mini-label">وضعيتك الكتابية الحالية</div>
+       <h3 style="color:var(--ink);font-size:1.15rem">${state.tasks[0].title}</h3>
+       <p style="color:var(--muted);font-size:.92rem">${state.tasks[0].prompt}</p>
+       <div class="chip-list" style="margin:10px 0 16px">${state.tasks[0].comp.map(c=>`<span class="chip">🎯 ${c}</span>`).join("")}</div>
+       <button class="btn btn-nib" onclick="nav('lWrite')">تابع رحلة الكتابة ←</button>
+     </div>
+     <div class="card pad">
+       <div class="mini-label">أبعاد نموّك الكتابي</div>
+       ${dimRows(g.dims)}
+     </div>
+   </div>`;
+}
+function dimRows(dims){
+  return DIMS.map(d=>{const v=dims[d.key]||0;return `<div class="dim-row"><span class="dl">${d.name}</span><span class="dw">${d.w}%</span><span class="db"><i style="width:${v}%;background:${d.color}"></i></span><span class="dv">${v}</span></div>`}).join("");
+}
+
+const PHASES=[
+  {t:"الفهم والتشخيص",c:"var(--p1)",key:"understand",tip:"مرافقة تشخيصية",
+   qs:["ماذا فهمت من المطلوب؟","ما نوع النص؟ وما الهدف من الكتابة؟","من هو المُخاطَب؟"],
+   ph:"اكتب بأسلوبك ما فهمته من المهمة، ونوع النص، والهدف، والمُخاطَب…"},
+  {t:"توليد الأفكار",c:"var(--p2)",key:"ideas",tip:"مرافقة استكشافية",
+   qs:["ما موقفك؟ ولماذا؟","ما الحجج والأمثلة؟","هل توجد آراء مخالفة؟"],
+   ph:"دوّن أفكارك وحججك وأمثلتك (فكرة في كل سطر). لا تهتمّ بالصياغة الآن…"},
+  {t:"التخطيط",c:"var(--p3)",key:"plan",tip:"مرافقة تنظيمية",
+   qs:["ما الفكرة الرئيسة؟","ما ترتيب الحجج؟","كيف ستمهّد وكيف ستختم؟"],
+   ph:"ضع مخطّطك: مقدمة… / عرض (حجة 1، حجة 2…) / خاتمة…"},
+  {t:"الإنتاج (الصياغة)",c:"var(--p4)",key:"draft",tip:"مرافقة بنائية",
+   qs:["ماذا ستكتب في المقدمة؟","ما الرابط المناسب بين الحجج؟","هل تحترم المخطّط؟"],
+   ph:"اكتب نصّك كاملاً هنا. «مداد» لا يكتب مكانك — بل يرافقك ويحلّل ما تكتب…"},
+  {t:"المراجعة الذاتية",c:"var(--p5)",key:"review",tip:"مرافقة تأمّلية",
+   qs:["هل أجبت عن المطلوب؟","هل الأفكار مترابطة؟","هل توجد فكرة ناقصة؟"],
+   ph:"راجِع نصّك ودوّن ملاحظاتك: ما الذي ينقص؟ ما الذي سأصحّحه؟"},
+  {t:"التحسين والتجويد",c:"var(--p6)",key:"improve",tip:"مرافقة علاجية وتقويمية",
+   qs:["هل يمكن تحسين هذه الجملة؟","هل توجد كلمة أدقّ؟","هل يحتاج النص أمثلة إضافية؟"],
+   ph:"اكتب نسختك المحسّنة أو دوّن التحسينات التي أدخلتها على المسوّدة الأولى…"},
+];
+
+function learnerWrite(){
+  const w=myWork();const ph=current.phase;const P=PHASES[ph];
+  $("#pageArea").innerHTML=head("رحلة الكتابة","تنتقل عبر ست مراحل. في كل مرحلة يرافقك محرك «مداد» بأسئلة وتحليل — دون أن يكتب مكانك.")+`
+    <div class="stepper" id="stepper"></div>
+    <div class="phase-shell">
+      <div class="card pad">
+        <div class="phase-head">
+          <div class="phase-badge" style="background:${P.c}">${ph+1}</div>
+          <div><h3 style="color:var(--ink)">${P.t}</h3><span class="pill pill-nib">${P.tip}</span></div>
+        </div>
+        <div style="margin:10px 0 6px">${P.qs.map(q=>`<div class="guide-q">؟ ${q}</div>`).join("")}</div>
+        <textarea class="inp" id="phaseText" style="min-height:230px" placeholder="${P.ph}">${w.phases[P.key]||""}</textarea>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-nib btn-sm" onclick="runAI()">🤖 حلّل ما كتبت</button>
+          <button class="btn btn-ghost btn-sm" onclick="savePhase()">💾 حفظ</button>
+          <div style="margin-inline-start:auto;display:flex;gap:8px">
+            <button class="btn btn-ghost btn-sm" ${ph===0?'disabled':''} onclick="gotoPhase(${ph-1})">← السابق</button>
+            <button class="btn btn-primary btn-sm" onclick="nextPhase()">${ph<5?'التالي ←':'إنهاء وحفظ في الملف ✓'}</button>
+          </div>
+        </div>
+      </div>
+      <div class="ai-panel">
+        <div class="card">
+          <div class="ai-hd"><div class="rb">🤖</div><div><strong>محرّك مداد</strong><small>مرافقة ذكية · بحلقة مصادقة الأستاذ</small></div></div>
+          <div class="ai-body" id="aiBody"><div class="empty"><div class="em">🖋️</div><p>اكتب ثم اضغط «حلّل ما كتبت» لتصلك المرافقة.</p></div></div>
+        </div>
+      </div>
+    </div>`;
+  renderStepper();
+  if((w.phases[P.key]||"").trim().length>2) runAI();
+}
+function renderStepper(){
+  const w=myWork();
+  $("#stepper").innerHTML=PHASES.map((P,i)=>{
+    const done=(w.phases[P.key]||"").trim().length>4;
+    const cls=i===current.phase?"active":done?"done":"";
+    return `<div class="step-dot ${cls}" onclick="gotoPhase(${i})"><span class="num">${done&&i!==current.phase?'✓':i+1}</span>${P.t}</div>`;
+  }).join("");
+}
+function gotoPhase(i){savePhase(true);current.phase=clamp(i,0,5);learnerWrite()}
+function nextPhase(){
+  savePhase(true);
+  if(current.phase<5){current.phase++;learnerWrite()}
+  else{const w=myWork();w.status="submitted";w.growth=computeGrowth(w).score;w.updated=Date.now();save();toast("تم حفظ نصّك في ملف الإنجاز الرقمي ✓");nav('lPortfolio')}
+}
+function savePhase(silent){
+  const el=$("#phaseText");if(!el)return;
+  const w=myWork();w.phases[PHASES[current.phase].key]=el.value;w.growth=computeGrowth(w).score;w.updated=Date.now();
+  // sync learner card growth
+  const l=state.learners.find(x=>x.id===current.learnerId);if(l)l.growth=w.growth;
+  save();if(!silent)toast("تم الحفظ 💾");renderStepper();
+}
+function runAI(){
+  savePhase(true);
+  const w=myWork();const {fb,a}=aiFeedback(current.phase,w.phases[PHASES[current.phase].key]);
+  const icon={q:"❔",tip:"💡",warn:"⚠️",err:"✎"};
+  const body=fb.map(f=>`<div class="fb ${f.type==='q'?'q':f.type}"><div class="k">${icon[f.type]} ${f.k}</div>${f.v}</div>`).join("");
+  const hitl=state.settings.hitl?`<div class="hitl-note">🛡️ <span>هذه المرافقة ذكية تلقائية. قبل أن تصل أيّ تغذية راجعة رسمية إلى دفترك، تمرّ على أستاذك ليصادق عليها أو يعدّلها (Human-in-the-loop).</span></div>`:"";
+  $("#aiBody").innerHTML=body+hitl;
+}
+function learnerPortfolio(){
+  const l=state.learners.find(x=>x.id===current.learnerId);
+  const works=state.works.filter(w=>w.learnerId===l.id);
+  const w=myWork();const g=computeGrowth(w);const lv=levelOf(g.score);
+  const history=[["شتنبر",42],["أكتوبر",51],["نونبر",58],["دجنبر",66],["يناير",g.score]];
+  $("#pageArea").innerHTML=head("ملف الإنجاز الرقمي","الوثيقة الدقيقة لنموّك الكتابي: إنتاجاتك، مراحلها، وتطوّر كفايتك عبر الزمن.")+`
+   <div class="grid g2" style="margin-bottom:18px">
+     <div class="card pad">
+       <div class="mini-label">الهوية الكتابية</div>
+       <h3 style="color:var(--ink)">${l.name}</h3>
+       <p style="color:var(--muted);font-size:.9rem;margin:2px 0 14px">${l.level} · ${works.length} إنتاج · ${state.inst.name}</p>
+       <div class="gauge-wrap">${gaugeSVG(g.score)}
+        <div><span class="pill ${lv.cls}">${lv.t}</span><p style="color:var(--muted);font-size:.82rem;margin:8px 0 0">مؤشر النمو الكتابي محسوب من 7 أبعاد مرجّحة.</p></div>
+       </div>
+     </div>
+     <div class="card pad">
+       <div class="mini-label">تاريخ التطوّر</div>
+       ${lineChart(history)}
+     </div>
+   </div>
+   <div class="card pad" style="margin-bottom:18px"><div class="mini-label">أبعاد الكفاية</div>${dimRows(g.dims)}</div>
+   <div class="card pad">
+     <div class="mini-label">مراحل إنجاز آخر نص</div>
+     <table class="table"><thead><tr><th>المرحلة</th><th>الحالة</th><th>ما دوّنته</th></tr></thead><tbody>
+     ${PHASES.map(P=>{const v=(w.phases[P.key]||"").trim();return `<tr><td><strong>${P.t}</strong></td><td>${v?'<span class="pill pill-green">منجزة</span>':'<span class="pill pill-amber">بعد</span>'}</td><td style="color:var(--muted);max-width:420px">${v?v.slice(0,90)+(v.length>90?'…':''):'—'}</td></tr>`}).join("")}
+     </tbody></table>
+     ${state.settings.allowExport?`<button class="btn btn-ghost btn-sm" style="margin-top:14px" onclick="exportReport()">📄 تصدير تقرير الملف</button>`:'<p style="color:var(--muted);font-size:.8rem;margin-top:14px">تصدير التقارير معطّل من إعدادات المنصة.</p>'}
+   </div>`;
+}
+
+/* ---------------- فضاء الأستاذ ---------------- */
+function classStats(){
+  const ws=state.works;
+  const avg=Math.round(state.learners.reduce((s,l)=>s+l.growth,0)/state.learners.length);
+  const submitted=ws.filter(w=>w.status==="submitted").length;
+  // نسب المراحل الجماعية
+  const collective={};
+  DIMS.forEach(d=>{
+    let s=0,n=0;state.works.forEach(w=>{const g=computeGrowth(w);s+=g.dims[d.key]||0;n++});
+    // نستعمل نسب افتراضية واقعية إن كانت الأعمال نموذجية فارغة
+  });
+  const grp={"فهم املهمة":88,"توليد الأفكار":74,"التخطيط":62,"التنظيم":66,"الانسجام":58,"سلامة اللغة":71,"المراجعة":54};
+  return{avg,submitted,grp};
+}
+function teacherDash(){
+  const st=classStats();
+  const growthDist=[["متعثّر",state.learners.filter(l=>l.growth<=40).length],["في طور النمو",state.learners.filter(l=>l.growth>40&&l.growth<=60).length],["متمكّن",state.learners.filter(l=>l.growth>60&&l.growth<=80).length],["متقدّم",state.learners.filter(l=>l.growth>80).length]];
+  const weakest=Object.entries(st.grp).sort((a,b)=>a[1]-b[1])[0];
+  $("#pageArea").innerHTML=head("لوحة قيادة الأستاذ","المركز الرئيس لإدارة أنشطة التعلّم — مؤشّرات آنية على مستوى القسم "+state.cls.name+".")+`
+   <div class="grid g4" style="margin-bottom:18px">
+     <div class="stat"><div class="lbl">متوسط النمو الكتابي</div><div class="val">${st.avg}<small>/100</small></div><div class="trend up">▲ +7 هذا الشهر</div></div>
+     <div class="stat"><div class="lbl">المتعلمون</div><div class="val">${state.learners.length}</div><div class="trend">في القسم</div></div>
+     <div class="stat"><div class="lbl">نصوص مُسلّمة</div><div class="val">${st.submitted}</div><div class="trend up">▲ نشاط جيّد</div></div>
+     <div class="stat"><div class="lbl">أكثر مجال تعثّراً</div><div class="val" style="font-size:1.05rem;font-family:inherit;font-weight:700">${weakest[0]}</div><div class="trend down">${weakest[1]}% فقط</div></div>
+   </div>
+   <div class="grid g2" style="margin-bottom:18px">
+     <div class="card pad"><div class="mini-label">المؤشرات الجماعية (نسبة التمكّن)</div>
+       ${Object.entries(st.grp).map(([k,v])=>`<div class="dim-row"><span class="dl" style="width:110px">${k}</span><span class="db"><i style="width:${v}%;background:${v<60?'var(--danger)':v<75?'var(--warn)':'var(--growth)'}"></i></span><span class="dv">${v}%</span></div>`).join("")}
+     </div>
+     <div class="card pad"><div class="mini-label">توزّع مستويات النمو</div>${barChart(growthDist)}</div>
+   </div>
+   ${state.settings.autoRec?`<div class="card pad">
+     <div class="mini-label">توصية تلقائية من النظام</div>
+     <div style="display:flex;gap:14px;align-items:flex-start;background:var(--nib-wash);border-radius:12px;padding:16px">
+       <div style="font-size:1.6rem">🎯</div>
+       <div><strong style="color:var(--ink)">${weakest[1]}% من المتعلمين يُظهرون ضعفاً في «${weakest[0]}».</strong>
+       <p style="color:var(--muted);margin:4px 0 10px">يقترح «مداد» تنظيم نشاط علاجي مركّز حول هذا المجال، مع تفعيل موجّهات بنك «${weakest[0]}» في المرحلة المناسبة.</p>
+       <button class="btn btn-nib btn-sm" onclick="nav('tPrompts')">افتح الموجّهات المناسبة ←</button></div>
+     </div>
+   </div>`:''}`;
+}
+function teacherLearners(){
+  const rows=state.learners.map(l=>{const lv=levelOf(l.growth);const w=state.works.find(x=>x.learnerId===l.id);const dc=w?w.done.filter(Boolean).length:0;
+    return `<tr><td><strong>${l.name}</strong></td><td><div class="progress" style="width:120px"><i style="width:${dc/6*100}%"></i></div></td><td>${dc}/6 مراحل</td><td>${l.growth}</td><td><span class="pill ${lv.cls}">${lv.t}</span></td></tr>`}).join("");
+  $("#pageArea").innerHTML=head("تتبّع المتعلمين","لكل متعلم: نسبة التقدّم، المرحلة الحالية، مؤشر النمو، ومستواه.")+`
+    <div class="card pad"><table class="table"><thead><tr><th>المتعلم</th><th>التقدّم</th><th>المراحل</th><th>مؤشر النمو</th><th>المستوى</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function teacherHITL(){
+  // نبني قائمة تغذيات مقترحة من أعمال المتعلمين
+  const queue=state.learners.slice(0,4).map((l,i)=>{const w=state.works.find(x=>x.learnerId===l.id);
+    const ph=[3,2,4,5][i];const {fb}=aiFeedback(ph,w?w.phases[PHASES[ph].key]:"" || "نص تجريبي للمراجعة يحتوي على بعض التكرار التكرار والجمل");
+    const main=fb.find(f=>f.type!=='q')||fb[0];
+    return{learner:l.name,phase:PHASES[ph].t,k:main.k,v:main.v}});
+  $("#pageArea").innerHTML=head("مصادقة التغذية الراجعة 🛡️","حلقة الإنسان في المسار (Human-in-the-loop): لا تصل أيّ تغذية راجعة إلى المتعلم قبل أن تقرّها أو تعدّلها.")+`
+   <div class="card pad" style="margin-bottom:16px;background:var(--surface-2)">
+     <div style="display:flex;gap:12px;align-items:flex-start">
+       <div style="font-size:1.4rem">🛡️</div>
+       <p style="margin:0;color:var(--muted);font-size:.92rem">يولّد الذكاء الاصطناعي المقترح ← تمرّ عليك ← توافق أو تعدّل أو تحذف ← بعد ذلك فقط تصل إلى المتعلم. هكذا نضمن ملاءمة الملاحظات لعمره واحترام منهاجك، وبقاءك أنت صاحب القرار.</p>
+     </div>
+   </div>
+   <div class="grid g2">
+   ${queue.map((q,idx)=>`
+     <div class="card pad" id="hitl-${idx}">
+       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+         <strong style="color:var(--ink)">${q.learner}</strong><span class="pill pill-nib">${q.phase}</span></div>
+       <div class="fb tip"><div class="k">💡 اقتراح المحرّك — ${q.k}</div>
+         <textarea class="inp" style="min-height:70px;margin-top:6px" id="fbtext-${idx}">${q.v}</textarea></div>
+       <div style="display:flex;gap:8px">
+         <button class="btn btn-nib btn-sm" onclick="hitlAct(${idx},'approve')">✓ مصادقة وإرسال</button>
+         <button class="btn btn-ghost btn-sm" onclick="hitlAct(${idx},'edit')">✎ حفظ التعديل</button>
+         <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="hitlAct(${idx},'reject')">✕ حذف</button>
+       </div>
+     </div>`).join("")}
+   </div>`;
+}
+function hitlAct(i,act){
+  const card=$("#hitl-"+i);
+  const msg={approve:"تمّت المصادقة وأُرسلت إلى المتعلم ✓",edit:"حُفظ تعديلك وأُرسل ✎",reject:"حُذفت التغذية ولن تصل المتعلم ✕"}[act];
+  card.style.transition=".3s";card.style.opacity=".4";
+  card.querySelectorAll("button,textarea").forEach(b=>b.disabled=true);
+  toast(msg);
+}
+function teacherTasks(){
+  $("#pageArea").innerHTML=head("الوضعيات الكتابية","أنشئ مهمة كتابية جديدة: المستوى، نوع النص، الكفايات المستهدفة، ومدّة الإنجاز.")+`
+   <div class="grid g2">
+     <div class="card pad">
+       <div class="mini-label">مهمة كتابية جديدة</div>
+       <label class="field"><span>عنوان المهمة</span><input class="inp" id="tk-title" placeholder="مثال: نص سردي حول ذكرى طفولة"></label>
+       <label class="field"><span>نوع النص</span><select class="inp" id="tk-type"><option>نص حجاجي</option><option>نص وصفي</option><option>نص سردي</option><option>نص تفسيري</option><option>رسالة</option></select></label>
+       <label class="field"><span>المستوى الدراسي</span><select class="inp" id="tk-level">${LEVELS.map(l=>`<option>${l}</option>`).join("")}</select></label>
+       <label class="field"><span>الكفايات المستهدفة (افصل بفاصلة)</span><input class="inp" id="tk-comp" placeholder="الحجاج، تنظيم الأفكار، سلامة اللغة"></label>
+       <label class="field"><span>نصّ الوضعية / التعليمة</span><textarea class="inp" id="tk-prompt" placeholder="اكتب التعليمة الموجّهة للمتعلم…"></textarea></label>
+       <button class="btn btn-nib" onclick="addTask()">➕ إنشاء الوضعية</button>
+     </div>
+     <div class="card pad">
+       <div class="mini-label">الوضعيات المُنشأة</div>
+       <div id="tasksList">${tasksList()}</div>
+     </div>
+   </div>`;
+}
+function tasksList(){
+  return state.tasks.map(t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--ink)">${t.title}</strong>${t.active?'<span class="pill pill-green">نشطة</span>':'<span class="pill pill-ink">مسودة</span>'}</div>
+    <p style="color:var(--muted);font-size:.85rem;margin:6px 0">${t.prompt}</p>
+    <div class="chip-list">${t.comp.map(c=>`<span class="chip">🎯 ${c}</span>`).join("")}<span class="chip">🕒 ${t.duration}</span></div></div>`).join("");
+}
+function addTask(){
+  const title=$("#tk-title").value.trim();if(!title){toast("أدخل عنوان المهمة");return}
+  state.tasks.push({id:uid(),title,type:$("#tk-type").value,level:$("#tk-level").value,
+    comp:$("#tk-comp").value.split(/[،,]/).map(s=>s.trim()).filter(Boolean),
+    duration:"أسبوع",prompt:$("#tk-prompt").value.trim()||"—",active:false});
+  save();$("#tasksList").innerHTML=tasksList();$("#tk-title").value="";$("#tk-prompt").value="";$("#tk-comp").value="";toast("أُنشئت الوضعية ✓");
+}
+function teacherPrompts(){
+  const cats=[...new Set(state.prompts.map(p=>p.cat))];
+  $("#pageArea").innerHTML=head("بنك الموجّهات الذكية","موجّهات مصنّفة حسب المرحلة. يمكنك الإضافة والتعديل والمشاركة.")+`
+   <div class="card pad" style="margin-bottom:16px">
+     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+       <label class="field" style="flex:1;margin:0"><span>موجّه جديد</span><input class="inp" id="pr-text" placeholder="اكتب سؤالاً محفّزاً أو تعليمة موجّهة…"></label>
+       <label class="field" style="width:160px;margin:0"><span>التصنيف</span><select class="inp" id="pr-cat">${["التخطيط","توليد الأفكار","الصياغة","المراجعة","التقويم الذاتي","الوصف","السرد","الحجاج","الرسالة"].map(c=>`<option>${c}</option>`).join("")}</select></label>
+       <button class="btn btn-nib" onclick="addPrompt()">➕ إضافة</button>
+     </div>
+   </div>
+   <div id="promptsWrap">${promptsWrap()}</div>`;
+}
+function promptsWrap(){
+  const cats=[...new Set(state.prompts.map(p=>p.cat))];
+  return cats.map(c=>`<div class="card pad" style="margin-bottom:14px"><div class="mini-label" style="color:var(--nib)">💡 ${c}</div>
+    ${state.prompts.filter(p=>p.cat===c).map(p=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line-2)"><span style="color:var(--nib)">•</span><span style="flex:1;font-size:.92rem">${p.text}</span><button class="btn btn-ghost btn-sm" onclick="delPrompt('${p.id}')">حذف</button></div>`).join("")}</div>`).join("");
+}
+function addPrompt(){const t=$("#pr-text").value.trim();if(!t){toast("اكتب نصّ الموجّه");return}
+  state.prompts.push({id:uid(),cat:$("#pr-cat").value,text:t});save();$("#promptsWrap").innerHTML=promptsWrap();$("#pr-text").value="";toast("أُضيف الموجّه ✓")}
+function delPrompt(id){state.prompts=state.prompts.filter(p=>p.id!==id);save();$("#promptsWrap").innerHTML=promptsWrap()}
+
+function teacherReports(){
+  $("#pageArea").innerHTML=head("التقارير والبحوث","بيانات لوحة التتبّع هي المصدر لتحليل النتائج الكمية — قابلة للتصدير.")+`
+   <div class="grid g3" style="margin-bottom:18px">
+     ${[["تقرير القسم","حصيلة نمو المتعلمين ومؤشّرات القسم","📊"],["تقرير متعلم","الملف الفردي وتاريخ التطوّر","👤"],["تحليل إحصائي","معطيات جاهزة للفصل الكمي من البحث","📈"]].map(r=>`<div class="card pad"><div style="font-size:1.6rem">${r[2]}</div><h3 style="color:var(--ink);font-size:1.05rem;margin:6px 0">${r[0]}</h3><p style="color:var(--muted);font-size:.85rem;margin:0 0 12px">${r[1]}</p><div style="display:flex;gap:8px">${state.settings.allowExport?`<button class="btn btn-ghost btn-sm" onclick="exportReport()">PDF</button><button class="btn btn-ghost btn-sm" onclick="exportCSV()">Excel/CSV</button>`:'<span class="pill pill-red">التصدير معطّل</span>'}</div></div>`).join("")}
+   </div>
+   <div class="card pad"><div class="mini-label">معاينة بيانات التصدير</div>
+     <table class="table"><thead><tr><th>المتعلم</th><th>النمو</th><th>المستوى</th><th>مراحل منجزة</th></tr></thead><tbody>
+     ${state.learners.map(l=>{const w=state.works.find(x=>x.learnerId===l.id);const dc=w?w.done.filter(Boolean).length:0;return `<tr><td>${l.name}</td><td>${l.growth}</td><td>${levelOf(l.growth).t}</td><td>${dc}/6</td></tr>`}).join("")}
+     </tbody></table></div>`;
+}
+
+/* ---------------- فضاء المفتش ---------------- */
+function inspectorDash(){
+  const avg=Math.round(state.learners.reduce((s,l)=>s+l.growth,0)/state.learners.length);
+  const monthly=[["شتنبر",44],["أكتوبر",52],["نونبر",57],["دجنبر",63],["يناير",avg]];
+  $("#pageArea").innerHTML=head("لوحة المفتش / المؤطّر التربوي","نظرة أفقية على المؤسسات والأقسام: تطوّر الكفاية، توظيف التطبيق، وأثر الدعم.")+`
+   <div class="grid g4" style="margin-bottom:18px">
+     <div class="stat"><div class="lbl">مؤسسات متابَعة</div><div class="val">1</div></div>
+     <div class="stat"><div class="lbl">متوسط النمو الكتابي</div><div class="val">${avg}<small>/100</small></div><div class="trend up">▲ زمنياً</div></div>
+     <div class="stat"><div class="lbl">نسبة توظيف التطبيق</div><div class="val">82<small>%</small></div><div class="trend up">▲ مرتفع</div></div>
+     <div class="stat"><div class="lbl">أنشطة كتابية منجزة</div><div class="val">${state.works.filter(w=>w.status==='submitted').length*4}</div></div>
+   </div>
+   <div class="grid g2">
+     <div class="card pad"><div class="mini-label">تطوّر الكفاية الكتابية زمنياً</div>${lineChart(monthly)}</div>
+     <div class="card pad"><div class="mini-label">المجالات الأكثر تعثّراً (على مستوى المؤسسة)</div>
+       ${[["التخطيط للكتابة",62],["المراجعة الذاتية",54],["الحجاج",68],["التنظيم",66]].map(m=>`<div class="dim-row"><span class="dl" style="width:120px">${m[0]}</span><span class="db"><i style="width:${m[1]}%;background:${m[1]<60?'var(--danger)':m[1]<70?'var(--warn)':'var(--growth)'}"></i></span><span class="dv">${m[1]}%</span></div>`).join("")}
+     </div>
+   </div>`;
+}
+function inspectorInst(){
+  $("#pageArea").innerHTML=head("نتائج المؤسسات","مقارنة نتائج المؤسسات والأقسام حسب المعايير الرسمية.")+`
+   <div class="card pad"><table class="table"><thead><tr><th>المؤسسة</th><th>القسم</th><th>المتعلمون</th><th>متوسط النمو</th><th>توظيف التطبيق</th></tr></thead><tbody>
+     ${state.institutions.map((ins,i)=>{
+       const primary=ins.id===state.inst.id;
+       const cls=primary?state.cls.name:["الثانية إعدادي","الثالثة إعدادي"][i%2];
+       const n=primary?state.learners.length:[32,28,30][i%3];
+       const avg=primary?Math.round(state.learners.reduce((s,l)=>s+l.growth,0)/state.learners.length):[57,49,61][i%3];
+       const use=[["pill-green","82%"],["pill-amber","61%"],["pill-red","38%"]][i%3];
+       return `<tr><td><strong>${ins.name}</strong></td><td>${cls}</td><td>${n}</td><td>${avg}/100</td><td><span class="pill ${use[0]}">${use[1]}</span></td></tr>`;
+     }).join("")}
+   </tbody></table></div>`;
+}
+function inspectorDecision(){
+  const rows=[["التخطيط للكتابة","مرتفعة","pill-red"],["المراجعة الذاتية","مرتفعة","pill-red"],["الحجاج","متوسطة","pill-amber"],["التنظيم","ضعيفة","pill-green"]];
+  $("#pageArea").innerHTML=head("مؤشّرات القرار التربوي","درجة الحاجة للتدخّل في كل مجال — ومنه يقترح النظام خطط المواكبة والتكوين.")+`
+   <div class="grid g2">
+     <div class="card pad"><table class="table"><thead><tr><th>المجال</th><th>درجة الحاجة</th></tr></thead><tbody>
+       ${rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td><span class="pill ${r[2]}">${r[1]}</span></td></tr>`).join("")}
+     </tbody></table></div>
+     <div class="card pad"><div class="mini-label">خطط المواكبة والتكوين المقترحة</div>
+       ${["دورة تكوينية للأساتذة حول ديداكتيك التخطيط للكتابة.","ورشة عملية: أدوات المراجعة الذاتية وقوائم التحقّق.","تبادل ممارسات جيّدة حول تدريس الحجاج بين الأقسام."].map(x=>`<div class="fb tip"><div class="k">🎓 اقتراح النظام</div>${x}</div>`).join("")}
+     </div>
+   </div>`;
+}
+function inspectorResources(){
+  const res=[["السيناريوهات التعليمية","🎬"],["شبكات التقويم","📋"],["الأنشطة العلاجية","🩹"],["النصوص الداعمة","📖"],["الوثائق الرسمية","📜"],["فيديوهات تدريبية","▶️"]];
+  $("#pageArea").innerHTML=head("مكتبة الموارد","اطّلاعات ووثائق داعمة للممارسة الصفية.")+`
+   <div class="grid g3">${res.map(r=>`<div class="card pad"><div style="font-size:1.8rem">${r[1]}</div><h3 style="color:var(--ink);font-size:1.05rem;margin:8px 0 4px">${r[0]}</h3><button class="btn btn-ghost btn-sm">تصفّح</button></div>`).join("")}</div>`;
+}
+
+/* ---------------- فضاء المدير ---------------- */
+const ROLE_META={teacher:["أستاذ","pill-ink"],inspector:["مفتش/مؤطّر","pill-nib"],admin:["مدير المنصة","pill-green"],manager:["مدير مؤسسة","pill-amber"]};
+
+function adminOverview(){
+  $("#pageArea").innerHTML=head("إدارة المنصة","إعداد البيئة الرقمية للتطبيق: المؤسسات، الحسابات، الأقسام، مفاتيح الذكاء الاصطناعي، والسنة الدراسية.")+`
+   <div class="grid g4" style="margin-bottom:18px">
+     <div class="stat"><div class="lbl">المؤسسات</div><div class="val">${state.institutions.length}</div></div>
+     <div class="stat"><div class="lbl">الأقسام</div><div class="val">${state.classes.length}</div></div>
+     <div class="stat"><div class="lbl">المتعلمون</div><div class="val">${state.learners.length}</div></div>
+     <div class="stat"><div class="lbl">مفاتيح الذكاء الاصطناعي</div><div class="val">${state.apiKeys.length}</div><div class="trend ${activeApiKey()?'up':'down'}">${activeApiKey()?'نموذج نشط':'غير مضبوط'}</div></div>
+   </div>
+   <div class="grid g3">
+     ${[["إنشاء المؤسسات التعليمية","🏫","aInstitutions"],["إنشاء الحسابات","👤","aAccounts"],["الأقسام وتوزيع المتعلمين","🏛️","aClasses"],["استيراد لوائح المتعلمين","📥","aClasses"],["مفاتيح الذكاء الاصطناعي","🔑","aApiKeys"],["السنة الدراسية والإعدادات","⚙️","aYear"]].map(x=>`<div class="card pad" style="cursor:pointer" onclick="nav('${x[2]}')"><div style="font-size:1.6rem">${x[1]}</div><h3 style="color:var(--ink);font-size:1rem;margin:8px 0 0">${x[0]}</h3><div class="go" style="color:var(--nib);font-weight:700;font-size:.82rem;margin-top:8px">فتح ←</div></div>`).join("")}
+   </div>`;
+}
+
+/* ===== المؤسسات التعليمية ===== */
+function adminInstitutions(){
+  $("#pageArea").innerHTML=head("المؤسسات التعليمية","إنشاء المؤسسات الإعدادية وإدارتها وتحديد المؤسسة الرئيسة للمنصة.")+`
+   <div class="grid g2">
+     <div class="card pad"><div class="mini-label">إنشاء مؤسسة تعليمية</div>
+       <label class="field"><span>اسم المؤسسة</span><input class="inp" id="in-name" placeholder="مثال: الثانوية الإعدادية النهضة"></label>
+       <label class="field"><span>المدينة</span><input class="inp" id="in-city" placeholder="المدينة"></label>
+       <label class="field"><span>السنة الدراسية</span><input class="inp" id="in-year" value="2025 / 2026"></label>
+       <button class="btn btn-nib" onclick="addInstitution()">➕ إنشاء المؤسسة</button>
+     </div>
+     <div class="card pad"><div class="mini-label">المؤسسات المسجّلة (${state.institutions.length})</div>
+       <div id="instList">${instList()}</div>
+     </div>
+   </div>`;
+}
+function instList(){
+  return `<table class="table"><thead><tr><th>المؤسسة</th><th>المدينة</th><th>السنة</th><th></th></tr></thead><tbody>
+  ${state.institutions.map(ins=>`<tr>
+    <td><strong>${ins.name}</strong> ${ins.id===state.inst.id?'<span class="pill pill-green">رئيسة</span>':''}</td>
+    <td>${ins.city||'—'}</td><td>${ins.year||'—'}</td>
+    <td style="white-space:nowrap">
+      ${ins.id!==state.inst.id?`<button class="btn btn-ghost btn-sm" onclick="setPrimaryInst('${ins.id}')">اجعلها رئيسة</button>
+      <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="delInstitution('${ins.id}')">حذف</button>`:''}
+    </td></tr>`).join("")}
+  </tbody></table>`;
+}
+function addInstitution(){
+  const name=$("#in-name").value.trim();if(!name){toast("أدخل اسم المؤسسة");return}
+  state.institutions.push({id:uid(),name,city:$("#in-city").value.trim(),year:$("#in-year").value.trim()||"2025 / 2026"});
+  save();$("#instList").innerHTML=instList();$("#in-name").value="";$("#in-city").value="";toast("أُنشئت المؤسسة ✓");
+}
+function setPrimaryInst(id){state.inst=state.institutions.find(i=>i.id===id);save();$("#instList").innerHTML=instList();toast("أصبحت المؤسسة الرئيسة ✓")}
+function delInstitution(id){
+  if(state.institutions.length<=1){toast("لا يمكن حذف المؤسسة الوحيدة");return}
+  state.institutions=state.institutions.filter(i=>i.id!==id);
+  if(state.inst.id===id)state.inst=state.institutions[0];
+  save();$("#instList").innerHTML=instList();toast("حُذفت المؤسسة");
+}
+
+/* ===== الحسابات ===== */
+function adminAccounts(){
+  $("#pageArea").innerHTML=head("إدارة الحسابات","إنشاء حسابات الأستاذ والمفتش والمدير وربطها بالمؤسسة.")+`
+   <div class="grid g2">
+     <div class="card pad"><div class="mini-label">حساب جديد</div>
+       <label class="field"><span>الاسم الكامل</span><input class="inp" id="ac-name" placeholder="اسم المستخدم"></label>
+       <label class="field"><span>الدور</span><select class="inp" id="ac-role"><option value="teacher">أستاذ</option><option value="inspector">مفتش/مؤطّر</option><option value="manager">مدير مؤسسة</option></select></label>
+       <label class="field"><span>المؤسسة</span><select class="inp" id="ac-inst">${state.institutions.map(i=>`<option value="${i.id}">${i.name}</option>`).join("")}</select></label>
+       <button class="btn btn-nib" onclick="addAccount()">➕ إنشاء الحساب</button>
+     </div>
+     <div class="card pad"><div class="mini-label">الحسابات القائمة (${state.accounts.length})</div>
+       <div id="accList">${accList()}</div></div>
+   </div>`;
+}
+function accList(){
+  return `<table class="table"><thead><tr><th>الاسم</th><th>الدور</th><th>المؤسسة</th><th></th></tr></thead><tbody>
+  ${state.accounts.map(a=>{const m=ROLE_META[a.role]||["—","pill-ink"];const ins=state.institutions.find(i=>i.id===a.instId);
+    const core=[state.teacher.id,state.inspector.id,state.admin.id].includes(a.id);
+    return `<tr><td>${a.name}</td><td><span class="pill ${m[1]}">${m[0]}</span></td><td style="color:var(--muted);font-size:.82rem">${ins?ins.name:'—'}</td>
+    <td>${core?'<span class="pill pill-green">أساسي</span>':`<button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="delAccount('${a.id}')">حذف</button>`}</td></tr>`}).join("")}
+  </tbody></table>`;
+}
+function addAccount(){
+  const name=$("#ac-name").value.trim();if(!name){toast("أدخل اسم المستخدم");return}
+  state.accounts.push({id:uid(),name,role:$("#ac-role").value,instId:$("#ac-inst").value});
+  save();$("#accList").innerHTML=accList();$("#ac-name").value="";toast("أُنشئ الحساب ✓");
+}
+function delAccount(id){state.accounts=state.accounts.filter(a=>a.id!==id);save();$("#accList").innerHTML=accList();toast("حُذف الحساب")}
+
+/* ===== الأقسام والمتعلمون ===== */
+function adminClasses(){
+  $("#pageArea").innerHTML=head("الأقسام والمتعلمون","إنشاء الأقسام، استيراد اللوائح، وتوزيع المتعلمين عليها.")+`
+   <div class="grid g2" style="margin-bottom:18px">
+     <div class="card pad"><div class="mini-label">إنشاء قسم دراسي</div>
+       <label class="field"><span>اسم القسم</span><input class="inp" id="cl-name" placeholder="مثال: الأولى إعدادي - 2"></label>
+       <label class="field"><span>المستوى</span><select class="inp" id="cl-level">${LEVELS.map(l=>`<option>${l}</option>`).join("")}</select></label>
+       <button class="btn btn-nib" onclick="addClass()">➕ إنشاء القسم</button>
+       <div id="clList" style="margin-top:14px">${clList()}</div>
+     </div>
+     <div class="card pad"><div class="mini-label">إضافة / توزيع المتعلمين</div>
+       <label class="field"><span>اسم المتعلم</span><input class="inp" id="lr-name" placeholder="الاسم الكامل"></label>
+       <label class="field"><span>القسم</span><select class="inp" id="lr-class">${clOptions()}</select></label>
+       <button class="btn btn-nib" onclick="addLearner()">➕ إضافة المتعلم</button>
+       <div class="divider"></div>
+       <div class="mini-label">استيراد لائحة (سطر لكل اسم) — إلى القسم المختار أعلاه</div>
+       <textarea class="inp" id="lr-bulk" placeholder="أمينة الفاسي&#10;يوسف بنعلي&#10;..."></textarea>
+       <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="importLearners()">📥 استيراد</button>
+     </div>
+   </div>
+   <div class="card pad"><div class="mini-label">لائحة المتعلمين (${state.learners.length})</div>
+     <div id="learnersTable">${learnersTable()}</div></div>`;
+}
+function clList(){
+  return state.classes.map(c=>{const n=state.learners.filter(l=>l.classId===c.id).length;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px">
+    <span><strong>${c.name}</strong> <span class="pill pill-ink">${n} متعلم</span></span>
+    ${c.id===state.cls.id?'<span class="pill pill-green">افتراضي</span>':`<button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="delClass('${c.id}')">حذف</button>`}</div>`}).join("");
+}
+function clOptions(){return state.classes.map(c=>`<option value="${c.id}">${c.name}</option>`).join("")}
+function learnersTable(){
+  return `<table class="table"><thead><tr><th>المتعلم</th><th>القسم</th><th>المستوى</th><th></th></tr></thead><tbody>
+  ${state.learners.map(l=>{const c=state.classes.find(x=>x.id===l.classId)||state.cls;
+    return `<tr><td>${l.name}</td><td>${c.name}</td><td>${l.level}</td><td><button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="delLearner('${l.id}')">حذف</button></td></tr>`}).join("")}
+  </tbody></table>`;
+}
+function addClass(){const n=$("#cl-name").value.trim();if(!n){toast("أدخل اسم القسم");return}
+  state.classes.push({id:uid(),name:n,level:$("#cl-level").value,instId:state.inst.id});save();adminClasses();toast("أُنشئ القسم ✓")}
+function delClass(id){
+  if(state.learners.some(l=>l.classId===id)){toast("انقل متعلمي القسم قبل حذفه");return}
+  state.classes=state.classes.filter(c=>c.id!==id);save();adminClasses();toast("حُذف القسم")}
+function addLearner(){const n=$("#lr-name").value.trim();if(!n){toast("أدخل اسم المتعلم");return}
+  const cid=$("#lr-class")?$("#lr-class").value:state.cls.id;const c=state.classes.find(x=>x.id===cid)||state.cls;
+  state.learners.push({id:uid(),name:n,classId:cid,level:c.level,growth:0,streak:0});save();adminClasses();toast("أُضيف المتعلم ✓")}
+function importLearners(){const lines=$("#lr-bulk").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!lines.length){toast("الصق أسماء أولاً");return}
+  const cid=$("#lr-class")?$("#lr-class").value:state.cls.id;const c=state.classes.find(x=>x.id===cid)||state.cls;
+  lines.forEach(n=>state.learners.push({id:uid(),name:n,classId:cid,level:c.level,growth:0,streak:0}));
+  save();adminClasses();toast(lines.length+" متعلم مستورد ✓")}
+function delLearner(id){state.learners=state.learners.filter(l=>l.id!==id);state.works=state.works.filter(w=>w.learnerId!==id);
+  if(current.learnerId===id)current.learnerId=state.learners[0]?.id;save();adminClasses();toast("حُذف المتعلم")}
+
+/* ===== مفاتيح الذكاء الاصطناعي + التبديل التلقائي ===== */
+const AI_PROVIDERS=[
+  {id:"openai",name:"OpenAI",model:"GPT-4o / GPT-4.1",hint:"sk-..."},
+  {id:"anthropic",name:"Anthropic",model:"Claude Opus / Sonnet",hint:"sk-ant-..."},
+  {id:"google",name:"Google",model:"Gemini 2.5 Pro / Flash",hint:"AIza..."},
+  {id:"xai",name:"xAI",model:"Grok",hint:"xai-..."},
+  {id:"mistral",name:"Mistral AI",model:"Mistral Large",hint:"..."},
+  {id:"deepseek",name:"DeepSeek",model:"DeepSeek-V3 / R1",hint:"sk-..."},
+  {id:"cohere",name:"Cohere",model:"Command R+",hint:"..."},
+  {id:"groq",name:"Groq",model:"Llama / Mixtral (سريع)",hint:"gsk_..."},
+  {id:"together",name:"Together AI",model:"نماذج مفتوحة",hint:"..."},
+  {id:"openrouter",name:"OpenRouter",model:"موجّه متعدد النماذج",hint:"sk-or-..."},
+  {id:"perplexity",name:"Perplexity",model:"Sonar",hint:"pplx-..."},
+  {id:"qwen",name:"Alibaba Qwen",model:"Qwen-Max",hint:"..."},
+  {id:"ai21",name:"AI21 Labs",model:"Jamba",hint:"..."},
+  {id:"fireworks",name:"Fireworks AI",model:"نماذج مفتوحة",hint:"fw_..."},
+];
+const provName=id=>{const p=AI_PROVIDERS.find(x=>x.id===id);return p?p.name+" — "+p.model:id};
+const maskKey=k=>!k?"—":k.length<=8?"••••":k.slice(0,4)+"••••"+k.slice(-4);
+function activeApiKey(){return state.apiKeys.find(k=>k.status==="active")||null}
+
+function adminApiKeys(){
+  const act=activeApiKey();
+  $("#pageArea").innerHTML=head("مفاتيح الذكاء الاصطناعي 🔑","أدخل مفاتيح عدّة مزوّدين حسب أولوية التشغيل. عند نفاد رصيد نموذج ينتقل «مداد» تلقائياً إلى الذي يليه.")+`
+   <div class="card pad" style="margin-bottom:16px;${act?'background:var(--surface-2)':'background:#f7e0e3'}">
+     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+       <div style="font-size:1.6rem">${act?'🟢':'🔴'}</div>
+       <div style="flex:1">
+         <strong style="color:var(--ink)">النموذج النشط حالياً: ${act?provName(act.provider):'لا يوجد مفتاح فعّال'}</strong>
+         <p style="color:var(--muted);font-size:.86rem;margin:2px 0 0">${act?'كل الطلبات تُوجَّه إليه. إذا نفد رصيده، يتحوّل النظام آلياً إلى المفتاح التالي في الترتيب.':'أضِف مفتاحاً واحداً على الأقل لتفعيل المرافقة المتصلة بنموذج خارجي.'}</p>
+       </div>
+     </div>
+   </div>
+   <div class="grid g2">
+     <div class="card pad"><div class="mini-label">إضافة مفتاح مزوّد</div>
+       <label class="field"><span>المزوّد / النموذج</span><select class="inp" id="ak-prov" onchange="akHint()">${AI_PROVIDERS.map(p=>`<option value="${p.id}">${p.name} — ${p.model}</option>`).join("")}</select></label>
+       <label class="field"><span>مفتاح API</span><input class="inp" id="ak-key" type="password" placeholder="الصق المفتاح هنا" autocomplete="off"><small id="ak-hint" style="color:var(--muted);font-size:.75rem">الصيغة: ${AI_PROVIDERS[0].hint}</small></label>
+       <label class="field"><span>اسم مميّز (اختياري)</span><input class="inp" id="ak-label" placeholder="مثال: حساب المؤسسة الرئيس"></label>
+       <button class="btn btn-nib" onclick="addApiKey()">➕ إضافة المفتاح</button>
+       <div class="hitl-note" style="margin-top:12px">🔒 <span>تُحفظ المفاتيح محلياً في متصفّحك فقط. للاتصال المباشر بالنماذج في الإنتاج، يُوصى بتمريرها عبر خادم وسيط لحماية المفاتيح.</span></div>
+     </div>
+     <div class="card pad"><div class="mini-label">سلسلة التبديل التلقائي (حسب الأولوية)</div>
+       <div id="akList">${akList()}</div>
+     </div>
+   </div>`;
+}
+function akHint(){const p=AI_PROVIDERS.find(x=>x.id===$("#ak-prov").value);if($("#ak-hint"))$("#ak-hint").textContent="الصيغة: "+(p?p.hint:"...")}
+function akList(){
+  if(!state.apiKeys.length)return `<div class="empty"><div class="em">🔑</div><p>لا مفاتيح بعد. أضِف مفاتيح عدّة مزوّدين وسيتحوّل النظام بينها تلقائياً.</p></div>`;
+  return state.apiKeys.map((k,i)=>{
+    const isActive=activeApiKey()&&activeApiKey().id===k.id;
+    const st=k.status==="active"?['pill-green','فعّال']:k.status==="depleted"?['pill-red','نفد الرصيد']:['pill-ink','معطّل'];
+    return `<div style="border:1px solid ${isActive?'var(--growth)':'var(--line)'};border-radius:10px;padding:10px 12px;margin-bottom:9px;background:${isActive?'#f2faf6':'#fff'}">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:700">${i+1}</span>
+        <strong style="color:var(--ink);font-size:.9rem">${provName(k.provider)}</strong>
+        <span class="pill ${st[0]}">${st[1]}</span>${isActive?'<span class="pill pill-nib">قيد الاستعمال</span>':''}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap">
+        <code style="font-size:.78rem;color:var(--muted);background:var(--surface-2);padding:2px 8px;border-radius:6px">${maskKey(k.key)}</code>
+        ${k.label?`<span style="font-size:.78rem;color:var(--muted)">· ${k.label}</span>`:''}
+        <div style="margin-inline-start:auto;display:flex;gap:4px">
+          <button class="btn btn-ghost btn-sm" title="أعلى" ${i===0?'disabled':''} onclick="moveKey('${k.id}',-1)">▲</button>
+          <button class="btn btn-ghost btn-sm" title="أسفل" ${i===state.apiKeys.length-1?'disabled':''} onclick="moveKey('${k.id}',1)">▼</button>
+          ${k.status==="active"?`<button class="btn btn-ghost btn-sm" title="محاكاة نفاد الرصيد" onclick="depleteKey('${k.id}')">⚡ نفاد</button>`
+            :`<button class="btn btn-ghost btn-sm" title="إعادة تفعيل" onclick="reviveKey('${k.id}')">↻ تفعيل</button>`}
+          <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="delApiKey('${k.id}')">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+function addApiKey(){
+  const key=$("#ak-key").value.trim();if(!key){toast("الصق مفتاح API");return}
+  state.apiKeys.push({id:uid(),provider:$("#ak-prov").value,key,label:$("#ak-label").value.trim(),status:"active"});
+  save();$("#akList").innerHTML=akList();$("#ak-key").value="";$("#ak-label").value="";toast("أُضيف المفتاح ✓");refreshApiHeader();
+}
+function moveKey(id,dir){
+  const i=state.apiKeys.findIndex(k=>k.id===id);const j=i+dir;if(j<0||j>=state.apiKeys.length)return;
+  [state.apiKeys[i],state.apiKeys[j]]=[state.apiKeys[j],state.apiKeys[i]];save();$("#akList").innerHTML=akList();refreshApiHeader();
+}
+function depleteKey(id){
+  const before=activeApiKey();
+  state.apiKeys.find(k=>k.id===id).status="depleted";save();$("#akList").innerHTML=akList();refreshApiHeader();
+  const after=activeApiKey();
+  if(after&&before&&after.id!==before.id) toast("نفد الرصيد → التبديل تلقائياً إلى "+provName(after.provider)+" ↻");
+  else if(!after) toast("نفدت كل المفاتيح — لا نموذج نشط ⚠️");
+  else toast("تم تعليم المفتاح كمنتهٍ");
+}
+function reviveKey(id){state.apiKeys.find(k=>k.id===id).status="active";save();$("#akList").innerHTML=akList();refreshApiHeader();toast("أُعيد تفعيل المفتاح ✓")}
+function delApiKey(id){state.apiKeys=state.apiKeys.filter(k=>k.id!==id);save();$("#akList").innerHTML=akList();refreshApiHeader();toast("حُذف المفتاح")}
+function refreshApiHeader(){ if(current.view==="aApiKeys") adminApiKeys(); }
+
+/* ===== السنة الدراسية والإعدادات ===== */
+function adminYear(){
+  const s=state.settings;
+  const opts=[["hitl","تفعيل حلقة مصادقة الأستاذ (HITL)"],["showGrowth","إظهار مؤشر النمو للمتعلم"],["autoRec","تفعيل التوصيات التلقائية"],["allowExport","السماح بتصدير التقارير"]];
+  $("#pageArea").innerHTML=head("السنة الدراسية والإعدادات","إدارة السنة الدراسية للمؤسسة الرئيسة وضبط إعدادات المرافقة الذكية.")+`
+   <div class="grid g2">
+     <div class="card pad"><div class="mini-label">المؤسسة الرئيسة: ${state.inst.name}</div>
+       <label class="field"><span>السنة الدراسية</span><input class="inp" id="yr-year" value="${state.inst.year}"></label>
+       <label class="field"><span>المدينة</span><input class="inp" id="yr-city" value="${state.inst.city}"></label>
+       <button class="btn btn-nib" onclick="saveYear()">💾 حفظ</button></div>
+     <div class="card pad"><div class="mini-label">إعدادات المرافقة الذكية</div>
+       ${opts.map(o=>`<label style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2)"><span style="font-size:.9rem">${o[1]}</span><input type="checkbox" ${s[o[0]]?'checked':''} onchange="toggleSetting('${o[0]}',this.checked)" style="width:18px;height:18px;accent-color:var(--nib)"></label>`).join("")}
+       <p style="color:var(--muted);font-size:.78rem;margin-top:12px">تُطبَّق الإعدادات فوراً وتُحفظ تلقائياً.</p>
+     </div>
+   </div>`;
+}
+function saveYear(){state.inst.year=$("#yr-year").value.trim();state.inst.city=$("#yr-city").value.trim();
+  const ref=state.institutions.find(i=>i.id===state.inst.id);if(ref){ref.year=state.inst.year;ref.city=state.inst.city}
+  save();toast("حُفظت إعدادات السنة الدراسية ✓")}
+function toggleSetting(k,v){state.settings[k]=v;save();toast((v?"فُعّل: ":"عُطّل: ")+k)}
+
+/* ============================================================
+   رسوم بيانية SVG بسيطة (بلا مكتبات)
+   ============================================================ */
+function gaugeSVG(score){
+  const pct=clamp(score,0,100)/100;
+  const start=Math.PI, end=0; const a=start-(start-end)*pct;
+  const r=62,cx=75,cy=78;
+  const x1=cx+r*Math.cos(start),y1=cy-r*Math.sin(start);
+  const x2=cx+r*Math.cos(a),y2=cy-r*Math.sin(a);
+  const col=score<=40?'var(--danger)':score<=60?'var(--warn)':score<=80?'var(--p3)':'var(--growth)';
+  return `<div class="gauge"><svg width="150" height="88" viewBox="0 0 150 88">
+    <path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="var(--line-2)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M ${x1} ${y1} A ${r} ${r} 0 ${pct>0.5?1:0} 1 ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round"/>
+  </svg><div class="g-val">${score}<small>مؤشر النمو /100</small></div></div>`;
+}
+function barChart(data){
+  const max=Math.max(...data.map(d=>d[1]),1);
+  return `<div class="bars">${data.map(d=>`<div class="bar"><div class="b" style="height:${d[1]/max*100}%"><span>${d[1]}</span></div><small>${d[0]}</small></div>`).join("")}</div>`;
+}
+function lineChart(data){
+  const w=420,h=170,pad=28;
+  const max=100,min=Math.min(...data.map(d=>d[1]))-8;
+  const xs=(i)=>pad+(w-2*pad)*(i/(data.length-1));
+  const ys=(v)=>h-pad-(h-2*pad)*((v-min)/(max-min));
+  const pts=data.map((d,i)=>[xs(i),ys(d[1])]);
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+  const area=path+` L ${pts[pts.length-1][0]} ${h-pad} L ${pts[0][0]} ${h-pad} Z`;
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;overflow:visible">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--nib)" stop-opacity=".25"/><stop offset="1" stop-color="var(--nib)" stop-opacity="0"/></linearGradient></defs>
+    ${[0,25,50,75,100].map(g=>`<line x1="${pad}" y1="${ys(g)}" x2="${w-pad}" y2="${ys(g)}" stroke="var(--line-2)"/>`).join("")}
+    <path d="${area}" fill="url(#lg)"/>
+    <path d="${path}" fill="none" stroke="var(--nib)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="var(--nib)" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]-12}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${data[i][1]}</text><text x="${p[0]}" y="${h-8}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${data[i][0]}</text>`).join("")}
+  </svg>`;
+}
+
+/* ============================================================
+   تصدير + توست
+   ============================================================ */
+function exportReport(){
+  const l=state.learners.find(x=>x.id===current.learnerId)||state.learners[0];
+  const g=computeGrowth(myWork());
+  const win=window.open("","_blank");
+  win.document.write(`<html dir="rtl"><head><meta charset="utf-8"><title>تقرير مداد</title>
+    <style>body{font-family:sans-serif;padding:40px;color:#16233f}h1{border-bottom:3px solid #b26a1a;padding-bottom:8px}
+    .g{font-size:48px;font-weight:800;color:#b26a1a}table{width:100%;border-collapse:collapse;margin-top:16px}
+    td,th{border:1px solid #ccc;padding:8px;text-align:right}</style></head><body>
+    <h1>مداد · تقرير الملف الكتابي</h1><p>${l.name} — ${l.level}</p>
+    <p>مؤشر النمو الكتابي: <span class="g">${g.score}/100</span> — ${levelOf(g.score).t}</p>
+    <table><tr><th>البُعد</th><th>الوزن</th><th>النسبة</th></tr>
+    ${DIMS.map(d=>`<tr><td>${d.name}</td><td>${d.w}%</td><td>${g.dims[d.key]||0}</td></tr>`).join("")}</table>
+    <p style="margin-top:24px;color:#888">وثيقة تُعبّر عن النمو الحقيقي للمتعلم، لا الاكتفاء بالنصّ النهائي.</p>
+    <script>print()<\/script></body></html>`);
+  win.document.close();
+}
+function exportCSV(){
+  let csv="\uFEFFالمتعلم,النمو,المستوى,مراحل\n";
+  state.learners.forEach(l=>{const w=state.works.find(x=>x.learnerId===l.id);const dc=w?w.done.filter(Boolean).length:0;
+    csv+=`${l.name},${l.growth},${levelOf(l.growth).t},${dc}/6\n`});
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="midad_report.csv";a.click();
+  toast("نُزّل ملف CSV ✓");
+}
+let toastT;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+
+/* ============================================================
+   عرض صفحة الاستقبال
+   ============================================================ */
+function renderEngine(){
+  const nodes=[["1","الفهم","var(--p1)"],["2","توليد الأفكار","var(--p2)"],["3","التخطيط","var(--p3)"],["4","الإنتاج","var(--p4)"],["5","المراجعة","var(--p5)"],["6","التحسين","var(--p6)"]];
+  let html=`<div class="orbit"></div>
+    <div class="engine-core"><div><span class="robot">🤖</span><strong style="font-family:'Amiri',serif;font-size:1.1rem;display:block">مداد</strong><small>محرك الذكاء الاصطناعي</small></div></div>`;
+  nodes.forEach((n,i)=>{const ang=(-90+i*60)*Math.PI/180;const R=44;
+    const x=Math.cos(ang)*R,y=Math.sin(ang)*R;
+    html+=`<div class="node" style="top:${50+y}%;right:${50-x}%"><div class="b"><i style="background:${n[2]}"></i><span class="n">${n[0]}</span>${n[1]}</div></div>`;
+  });
+  $("#engineViz").innerHTML=html;
+}
+function renderRoleCards(){
+  const roles=[
+    ["learner","🖋️","var(--p4)","المتعلم","ينجز الكتابة خطوة بخطوة، يتلقّى مرافقة ذكية، ويحتفظ بملفه الإنجازي."],
+    ["teacher","📊","var(--p3)","الأستاذ","يدير الوضعيات، يتتبّع القسم بالمؤشّرات، ويصادق على التغذية الراجعة."],
+    ["inspector","🧭","var(--growth)","المفتش / المؤطّر","يتابع تطوّر المؤسسات، يحلّل الصعوبات، ويتّخذ القرار التربوي."],
+    ["admin","⚙️","var(--ink-2)","مدير المنصة","يُعدّ البيئة الرقمية: المؤسسة، الحسابات، الأقسام، والسنة الدراسية."]
+  ];
+  $("#roleCards").innerHTML=roles.map(r=>`<div class="role-card" onclick="enterRole('${r[0]}')">
+    <div class="ic" style="background:${r[2]}18;color:${r[2]}">${r[1]}</div>
+    <h3>${r[3]}</h3><p>${r[4]}</p><div class="go">دخول الفضاء ←</div></div>`).join("");
+
+  const feats=[
+    ["مسار من ست مراحل","الفهم ← توليد الأفكار ← التخطيط ← الإنتاج ← المراجعة ← التحسين، مع مرافقة مناسبة لكل مرحلة."],
+    ["لا يكتب مكان المتعلم","المحرّك يطرح أسئلة محفّزة ويحلّل، بينما يكتب المتعلم بنفسه — فينمو فعلاً."],
+    ["حلقة مصادقة الأستاذ","كل تغذية راجعة تمرّ على الأستاذ قبل أن تصل المتعلم؛ الأستاذ يبقى صاحب القرار."],
+    ["مؤشر النمو الكتابي","درجة من 0 إلى 100 عبر 7 أبعاد مرجّحة، توضّح مسار النمو عبر الزمن."]
+  ];
+  $("#featureRow").innerHTML=feats.map(f=>`<div class="feature"><h4>${f[0]}</h4><p>${f[1]}</p></div>`).join("");
+}
+
+/* ============================================================
+   PWA: التثبيت على الهاتف + عامل الخدمة + السنة التلقائية
+   ============================================================ */
+let deferredPrompt=null;
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+function renderInstallBtn(){
+  const wrap=$("#installBtnWrap");if(!wrap)return;
+  if(isStandalone()){wrap.innerHTML="";return;} // مثبّت أصلاً
+  wrap.innerHTML=`<button class="btn-install" onclick="triggerInstall()"><span class="em">📲</span>ثبّت على الهاتف</button>`;
+}
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;renderInstallBtn()});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;renderInstallBtn();toast("تم تثبيت «مداد» على جهازك 🎉")});
+
+async function triggerInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const {outcome}=await deferredPrompt.userChoice;
+    if(outcome==='accepted')toast("جارٍ تثبيت «مداد» ✓"); else toast("أُلغي التثبيت");
+    deferredPrompt=null;renderInstallBtn();
+    return;
+  }
+  // لا يتوفر التثبيت التلقائي (iOS أو تشغيل محلي): نعرض التعليمات
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  insTab(ios?'ios':'and');
+  $("#installModal").classList.add("show");
+}
+function insTab(t){
+  $("#tab-ios").classList.toggle("active",t==='ios');
+  $("#tab-and").classList.toggle("active",t==='and');
+  $("#ins-ios").classList.toggle("hidden",t!=='ios');
+  $("#ins-and").classList.toggle("hidden",t!=='and');
+}
+function closeInstall(){$("#installModal").classList.remove("show")}
+
+/* تسجيل عامل الخدمة (يعمل عند الاستضافة على http/https؛ يتجاهل بصمت عند file://) */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{/* غير متاح في التشغيل المحلي */});
+  });
+}
+/* السنة التلقائية في الحقوق */
+document.querySelectorAll('.js-year').forEach(el=>el.textContent=new Date().getFullYear());
+
+/* ---------- تشغيل ---------- */
+renderEngine();renderRoleCards();renderTopnav();renderInstallBtn();
+</script>
+</body>
+</html>
