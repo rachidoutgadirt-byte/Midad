@@ -135,9 +135,23 @@ header.topbar{
 .side{
   background:var(--ink);color:#cfd6e6;padding:20px 14px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;
 }
-@media(max-width:820px){.side{position:static;height:auto;display:flex;gap:6px;overflow-x:auto}}
+.menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:1.25rem;color:var(--ink);flex:none;cursor:pointer}
+.menu-btn:hover{background:var(--surface-2)}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(14,24,48,.5);z-index:115}
+.side .drawer-close{display:none}
+@media(max-width:820px){
+  .menu-btn{display:inline-flex}
+  .drawer-backdrop.show{display:block}
+  .side{
+    position:fixed;top:0;right:0;height:100dvh;width:84%;max-width:300px;z-index:120;
+    transform:translateX(106%);transition:transform .28s ease;
+    padding:16px 14px 28px;overflow-y:auto;box-shadow:-14px 0 44px rgba(14,24,48,.42);
+  }
+  .side.open{transform:translateX(0)}
+  .side .drawer-close{display:flex;align-items:center;gap:8px;width:auto;margin:0 0 8px auto;background:rgba(255,255,255,.08);font-size:.85rem;padding:8px 12px}
+}
 .side .sect-title{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:#7d8ab0;padding:0 10px;margin:14px 0 6px}
-@media(max-width:820px){.side .sect-title{display:none}}
+@media(max-width:820px){.side .sect-title{display:block}}
 .side button{
   display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;
   color:#cfd6e6;font-size:.9rem;font-weight:600;text-align:right;white-space:nowrap;transition:.15s;
@@ -297,11 +311,6 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.9}
   .topnav::-webkit-scrollbar{display:none}
   .topnav button{flex:none}
   .app-shell{min-height:0}
-  .side{position:static;height:auto;flex-wrap:nowrap;padding:12px 12px;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .side::-webkit-scrollbar{display:none}
-  .side .divider{display:none}
-  .side select.inp{min-width:190px}
-  .side button{flex:none}
   .main{padding:20px 16px 40px}
   .page-head h2{font-size:1.4rem}
 }
@@ -319,6 +328,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.9}
 <!-- ================= TOP BAR ================= -->
 <header class="topbar">
   <div class="wrap">
+    <button class="menu-btn hidden" id="menuBtn" onclick="toggleMenu()" aria-label="القائمة الجانبية">☰</button>
     <div class="brand" onclick="goLanding()">
       <div class="drop"></div>
       <div>
@@ -402,6 +412,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.9}
   </footer>
 </main>
 
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMenu()"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -621,17 +632,26 @@ function enterRole(role){
   else {current.userId=state.admin.id;current.view="aOverview"}
   $("#view-landing").classList.add("hidden");
   $("#view-app").classList.remove("hidden");
+  $("#menuBtn").classList.remove("hidden");
+  closeMenu();
   renderShell();
   window.scrollTo(0,0);
 }
 function goLanding(){
   current.role=null;
+  closeMenu();
+  $("#menuBtn").classList.add("hidden");
   $("#view-app").classList.add("hidden");
   $("#view-landing").classList.remove("hidden");
   renderTopnav();renderRoleChip();
   window.scrollTo(0,0);
 }
-function nav(v){current.view=v;renderShell();$("#pageArea").scrollTop=0}
+function nav(v){current.view=v;renderShell();closeMenu();$("#pageArea").scrollTop=0;window.scrollTo(0,0)}
+
+/* الدرج الجانبي على الهاتف */
+function toggleMenu(){const s=$("#sidebar").classList.toggle("open");$("#drawerBackdrop").classList.toggle("show",s)}
+function closeMenu(){$("#sidebar").classList.remove("open");$("#drawerBackdrop").classList.remove("show")}
+function scrollToSection(sel){const el=document.querySelector(sel);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 
 function renderShell(){
   renderTopnav();renderRoleChip();
@@ -645,6 +665,7 @@ function renderShell(){
     </select>`;
   }
   $("#sidebar").innerHTML=
+    `<button class="drawer-close" onclick="closeMenu()">✕ إغلاق</button>`+
     `<div class="sect-title">فضاء ${ROLE_LABEL[current.role]}</div>`+
     items.map(it=>`<button class="${current.view===it.v?'active':''}" onclick="nav('${it.v}')"><span class="em">${it.e}</span>${it.t}</button>`).join("")+
     (extra?`<div class="divider" style="background:#2c3d63"></div>`+extra:"")+
@@ -655,8 +676,8 @@ function renderShell(){
 function renderTopnav(){
   const nv=$("#topnav");
   if(!current.role){
-    nv.innerHTML=`<button onclick="scrollTo(0,document.querySelector('.role-cards').offsetTop-80)">الفضاءات</button>
-      <button onclick="scrollTo(0,document.querySelector('.feature-row').offsetTop-80)">المزايا</button>`;
+    nv.innerHTML=`<button onclick="scrollToSection('.role-cards')">الفضاءات</button>
+      <button onclick="scrollToSection('.feature-row')">المزايا</button>`;
     return;
   }
   nv.innerHTML=Object.keys(NAV).map(r=>`<button class="${r===current.role?'active':''}" onclick="enterRole('${r}')">${ROLE_LABEL[r]}</button>`).join("");
